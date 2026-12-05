@@ -17,7 +17,7 @@
 
 <p align="center"><img src="docs/img/vista-previa.png" alt="Sheetline: cortinilla entre el vuelo de 1956 y la ortofoto actual" width="820"></p>
 
-*[English below](#english)*
+*[English version below](#english)*
 
 ---
 
@@ -32,7 +32,7 @@ Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vue
 
 | | |
 |---|---|
-| **Catálogo** | 127 capas listas para usar, agrupadas por país, agrupadas por categoría y con filtro de texto. |
+| **Catálogo** | 127 capas listas para usar, agrupadas por país y por categoría, con filtro de texto. |
 | **Panel de capas** | Mostrar u ocultar, opacidad, reordenar arrastrando y quitar. |
 | **Comparar** | Cortinilla (una línea que se desliza) o vista doble (dos mapas sincronizados lado a lado) para ver una capa frente a las de debajo. |
 | **Medir** | Distancias y áreas con cálculo geodésico. |
@@ -162,48 +162,143 @@ Código bajo licencia [MIT](LICENSE). La cartografía pertenece a cada proveedor
 
 <a id="english"></a>
 
-## English
+## What it is for
 
-📘 **Full illustrated guide:** [docs/manual-en.md](docs/manual-en.md)
+> 📘 **Full illustrated user guide:** [docs/manual-en.md](docs/manual-en.md)
 
-**Sheetline** is a lightweight web viewer for overlaying **WMS and WMTS** map services from Spain's National Geographic Institute (IGN) and other agencies. No installation, no accounts.
 
-🌐 **https://sheetline.buquesdeguerra.com**
+For anyone who uses QGIS only to **view and combine official layers** (orthophotos, historical aerial imagery, the national topographic map, boundaries, relief…) and wants something faster and simpler. It does not edit or analyse: it only displays, and it does so well with 12–15 layers at once.
 
-### Features
+## Features
 
-- **Catalogue** of 127 ready-to-use layers grouped by country grouped by category, with a text filter.
-- **Layer panel**: show/hide, opacity, drag to reorder, remove.
-- **Compare** a layer with the ones below using a swipe line or a synchronised side-by-side view.
-- **Measure** distances and areas (geodesic).
-- **Add any WMS/WMTS by URL** (https only).
-- **Click to query**: coordinates (lat/lon and UTM), terrain elevation and attributes from visible layers.
-- **Search** for places, streets and addresses (CartoCiudad) and for peaks, rivers and localities (IGN Gazetteer).
-- **Timeline** from 1929 to today over a single layer, with playback and coverage hints.
-- **Export** the current view as a PNG image with scale and attributions.
-- **Collections**: save layer combinations by name; export and import as JSON.
-- **Shareable link**: the URL holds the view and layers.
-- **Automatic session**: the viewer remembers where you left off.
-- Interface in **Spanish and English**.
+| | |
+|---|---|
+| **Catalogue** | 127 ready-to-use layers, grouped by country and by category, with a text filter. |
+| **Layer panel** | Show or hide, opacity, drag to reorder and remove. |
+| **Compare** | Swipe (a sliding line) or side-by-side view (two synchronised maps) to see one layer against the ones below it. |
+| **Measure** | Distances and areas with geodesic calculation. |
+| **Add a service by URL** | Paste the address of any https WMS or WMTS and the viewer reads its layers. |
+| **Click to query** | Coordinates (lat/lon and UTM), terrain elevation and data from the visible layers: flight date, sheet and year of the first edition of the MTN, municipality, planimetry… |
+| **Search** | Municipalities, towns, streets and addresses (CartoCiudad), and peaks, ranges, rivers and localities (IGN Gazetteer). |
+| **Timeline** | Slider from 1929 to today over a single layer, with playback and a warning for dates with no imagery in the area. |
+| **Export image** | Downloads the view as a PNG with scale and attributions. |
+| **Collections** | Save named layer combinations; export and import as JSON. |
+| **Shareable link** | The URL holds the view and the layers: copy it and whoever opens it will see the same. |
+| **Automatic session** | When you come back, the viewer remembers where you left off. |
+| **Languages** | Spanish and English. |
 
-### Included sources
+## Included sources
 
-IGN/IDEE Spain (CC BY 4.0), Spanish regional SDIs (Catalonia, Andalusia, Navarre, Basque Country, Balearic Islands, Galicia), EOX Sentinel-2 cloudless (2016: CC BY 4.0; 2018 onwards: CC BY-NC-SA 4.0, **non-commercial use only**), NASA GIBS, IGN France Géoplateforme (Licence Ouverte), swisstopo, Portugal DGT, Netherlands PDOK, Germany BKG and Geobasis NRW, Austria, Belgium, Norway, Poland, Czechia, the United States (USGS, NOAA), Canada, Japan and Australia (NSW). Each layer shows the attribution required by its provider. The viewer does not copy or store any map data: the browser requests it directly from each official service.
+| Provider | Content | Licence / attribution |
+|---|---|---|
+| **IGN / IDEE (Spain)** | IGN Base, MTN, current PNOA, historical PNOA (2004-2024), American flight 1956, Interministerial, Nacional, Fototeca since 1929, first editions of the MTN25/MTN50, catastrones, planimetries, DTM, relief, LiDAR, contour lines, boundaries, hydrography, land cover | CC BY 4.0 · © Instituto Geográfico Nacional |
+| **Spanish regional SDIs** | Catalonia (ICGC: 1945, 1956, 1970-77, 1983-89, current), Andalusia (IECA 1956), Navarre (IDENA: 1927-34, 1945, 1956, 1966-71, 1982-84), Basque Country (geoEuskadi: 1945, 1956, 1977, 1984), Balearic Islands (IDEIB 1956), Galicia (IET 1956) | CC BY 4.0 or each agency's terms, with its attribution |
+| **EOX** | Sentinel-2 cloudless 2016 and 2018-2025 | 2016: CC BY 4.0 · 2018 onwards: CC BY-NC-SA 4.0 (**non-commercial use only**) |
+| **NASA GIBS** | VIIRS true colour, Blue Marble, Black Marble | Free use with acknowledgement of NASA GIBS |
+| **IGN France** (Géoplateforme) | Plan IGN, orthophoto, aerial photos 1950-1965, Carte de l'état-major, relief, boundaries | Licence Ouverte (Etalab) |
+| **swisstopo** (Switzerland) | National map, SWISSIMAGE, Dufour and Siegfried maps | Free use with credit to swisstopo |
+| **DGT** (Portugal) | Orthophotos 2007, 2010, 2015, 2018, 2021 (visible at close zoom) | With attribution to DGT |
+| **PDOK** (Netherlands) | BRT base map, current and 2016 orthophoto | CC0 / CC BY 4.0 |
+| **USGS and NOAA** (United States) | Topographic map, orthoimagery and hydrography (The National Map) and nautical charts (not for navigation) | Public domain |
+| **NRCan** (Canada) | CBMT base map | Open Government Licence – Canada |
+| **basemap.at** (Austria) | Base map and orthophoto | CC BY 4.0 |
+| **NGI** (Belgium) | CartoWeb topographic map | With attribution to NGI-IGN |
+| **Kartverket** (Norway) | Topographic map | CC BY 4.0 |
+| **GUGiK** (Poland) and **ČÚZK** (Czechia) | Orthophotos | With attribution |
+| **GSI** (Japan) | Standard map, current orthophoto and aerial photos from 1945-50, 1961-69 and 1974-78 | With attribution to GSI |
+| **NSW Spatial Services** (Australia) | New South Wales orthophoto | CC BY 4.0 |
+| **BKG and Geobasis NRW** (Germany) | TopPlusOpen (Germany and Europe), historical orthophotos of North Rhine-Westphalia (1956, 1970, 1990) | dl-de/by-2-0 / with attribution |
 
-### Privacy
+Each layer shows on the map the attribution required by its provider. The viewer does not copy or store any map data: the browser requests it directly from each official service.
 
-No cookies, no analytics, no accounts, no backend. Session and collections are stored only in your browser.
+## Privacy
 
-### Development
+No cookies, no analytics, no accounts and no backend of its own. The session and collections are stored only in your browser (localStorage).
+
+## Development
+
+Requires Node.js 22 or later.
 
 ```bash
 npm install
-npm run dev
-npm run build
+npm run dev      # local server with automatic reload (http://localhost:5173)
+npm run build    # generates dist/
 ```
 
-Every push to `main` is built and deployed to GitHub Pages automatically. See the Spanish section above for the catalogue and collection formats.
+Every push to `main` is built and published automatically to GitHub Pages (`.github/workflows/deploy.yml`).
 
-### License
+### Structure
 
-Code under the [MIT](LICENSE) license. Map data belongs to each provider under its own license.
+```
+public/catalogo/            Service catalogue (one JSON per provider)
+src/catalogo/               Catalogue loading and GetCapabilities parsing
+src/estado/                 Central state, collections/session and link in the URL
+src/mapa/                   OpenLayers: layer factory, query, swipe, coordinates
+src/ui/                     Interface panels and search box
+src/i18n/                   Spanish and English texts
+```
+
+### Adding a provider to the catalogue
+
+1. Create `public/catalogo/proveedores/<id>.json` with this format (the keys are in Spanish, as in the code):
+
+```json
+{
+  "id": "my-provider",
+  "nombre": { "es": "Mi proveedor", "en": "My provider" },
+  "pais": "ES",
+  "servicios": [
+    {
+      "id": "my-wms",
+      "tipo": "WMS",
+      "url": "https://example.org/wms",
+      "categoria": "historico",
+      "atribucion": "© My provider",
+      "consulta": true,
+      "infoFormato": "application/json",
+      "capas": [
+        { "id": "layer_name", "titulo": { "es": "Mi capa", "en": "My layer" } }
+      ]
+    }
+  ]
+}
+```
+
+2. Add its `id` to the `proveedores` list in `public/catalogo/catalogo.json`.
+
+Supported types: `WMS`, `WMTS` (matrix set compatible with EPSG:3857; options `matriz`, `estilo`, `formato`) and `XYZ` (`{z}/{x}/{y}` template on each layer). Optional: `minZoom`, `maxZoom` and `extension` (`[west, south, east, north]` in degrees) to avoid requesting tiles outside coverage.
+
+Categories: `mapa-base` (base map), `topografico` (topographic), `ortofoto` (orthophoto), `satelite` (satellite), `historico` (historical), `elevaciones` (elevation), `limites` (boundaries), `tematico` (thematic).
+
+The service must respond over **https** and allow **CORS** if click-to-query is wanted.
+
+Key glossary: `nombre` name · `pais` country (ISO code) · `servicios` services · `tipo` type · `categoria` category · `atribucion` attribution · `consulta` queryable on click · `infoFormato` GetFeatureInfo format · `capas` layers · `titulo` title.
+
+### Collection format (exported JSON)
+
+```json
+{
+  "version": 1,
+  "nombre": "Gredos 1956 vs today",
+  "fecha": "2026-12-05T17:00:00.000Z",
+  "vista": { "centro": [-5.2, 40.25], "zoom": 12 },
+  "capas": [
+    { "servicio": "ign-pnoa-ma", "capa": "OI.OrthoimageCoverage", "visible": true, "opacidad": 1 }
+  ],
+  "serviciosPropios": [
+    { "id": "url-abc123", "tipo": "WMS", "url": "https://example.org/wms" }
+  ]
+}
+```
+
+Layers are listed from bottom to top. Services added by URL are read again when the collection is opened.
+
+Key glossary: `nombre` name · `fecha` date · `vista` view (`centro` centre as lon/lat, `zoom`) · `capas` layers · `servicio` service · `capa` layer · `opacidad` opacity (0–1) · `serviciosPropios` services added by URL.
+
+## Technology
+
+[OpenLayers](https://openlayers.org) 10 · [Vite](https://vite.dev) · JavaScript without a framework · GitHub Pages.
+
+## License
+
+Code under the [MIT](LICENSE) license. Map data belongs to each provider and is governed by its own licence.
