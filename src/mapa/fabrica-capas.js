@@ -16,18 +16,22 @@ import { transformExtent } from 'ol/proj.js';
 export function crearCapaOL(servicio, capa) {
   const atribucion = capa.atribucion ?? servicio.atribucion;
   const minZoom = capa.minZoom ?? servicio.minZoom;
+  // Los servicios del catálogo permiten CORS en sus imágenes (verificado): así el
+  // mapa se puede exportar como PNG. En los añadidos por URL no se sabe, y pedirlo
+  // a un servidor que no lo permite impediría ver la capa.
+  const crossOrigin = servicio.origen === 'url' ? undefined : 'anonymous';
   const maxZoom = capa.maxZoom ?? servicio.maxZoom ?? 20;
   let source;
 
   switch (servicio.tipo) {
     case 'XYZ':
-      source = new XYZ({ url: capa.url ?? servicio.url, maxZoom, attributions: atribucion });
+      source = new XYZ({ url: capa.url ?? servicio.url, maxZoom, attributions: atribucion, crossOrigin });
       break;
 
     case 'WMTS':
       source = servicio.capabilities
         ? wmtsDesdeCapabilities(servicio, capa, atribucion)
-        : wmtsPlantilla(servicio, capa, atribucion, maxZoom);
+        : wmtsPlantilla(servicio, capa, atribucion, maxZoom, crossOrigin);
       break;
 
     case 'WMS':
@@ -43,6 +47,7 @@ export function crearCapaOL(servicio, capa) {
         projection: capa.proyeccion ?? servicio.proyeccion ?? 'EPSG:3857',
         attributions: atribucion,
         transition: 0,
+        crossOrigin,
       });
       break;
 
@@ -59,7 +64,7 @@ export function crearCapaOL(servicio, capa) {
   return new TileLayer(opciones);
 }
 
-function wmtsPlantilla(servicio, capa, atribucion, maxZoom) {
+function wmtsPlantilla(servicio, capa, atribucion, maxZoom, crossOrigin) {
   const formato = capa.formato ?? servicio.formato ?? 'image/png';
   const estilo = capa.estilo ?? servicio.estilo ?? 'default';
   const matriz = capa.matriz ?? servicio.matriz ?? 'GoogleMapsCompatible';
@@ -72,6 +77,7 @@ function wmtsPlantilla(servicio, capa, atribucion, maxZoom) {
       `&TileMatrix={z}&TileCol={x}&TileRow={y}`,
     maxZoom,
     attributions: atribucion,
+    crossOrigin,
   });
 }
 

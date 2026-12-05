@@ -98,5 +98,11 @@
   "lt.anterior": "Previous date",
   "lt.siguiente": "Next date",
   "lt.cerrar": "Close the timeline (the layer stays on the map)",
-  "lt.sinCobertura": "no imagery in this area"
+  "lt.sinCobertura": "no imagery in this area",
+  "png.boton": "Image",
+  "png.titulo": "Download the current view as a PNG image (with attributions and scale)",
+  "png.generando": "Generating the image…",
+  "png.ok": "Image downloaded.",
+  "png.error.cors": "Cannot export: a layer added by URL does not allow copying its images. Hide it and try again.",
+  "png.error.otro": "The image could not be generated."
 }

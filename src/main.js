@@ -13,6 +13,7 @@ import { crearPanelColecciones } from './ui/panel-colecciones.js';
 import { crearPanelInfo } from './ui/panel-info.js';
 import { crearBuscador } from './ui/buscador.js';
 import { crearLineaTiempo } from './ui/linea-tiempo.js';
+import { exportarPNG } from './mapa/exportar.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -31,6 +32,36 @@ function montarPestanas() {
   };
   botones.forEach((b) => b.addEventListener('click', () => mostrar(b.dataset.panel)));
   return mostrar;
+}
+
+/** Mensaje breve flotante. */
+let temporizadorAviso;
+function avisar(texto, tipo = 'ok') {
+  const caja = $('#aviso');
+  caja.textContent = texto;
+  caja.className = `aviso-flotante ${tipo}`;
+  caja.hidden = false;
+  clearTimeout(temporizadorAviso);
+  temporizadorAviso = setTimeout(() => { caja.hidden = true; }, tipo === 'error' ? 7000 : 3500);
+}
+
+function montarExportar(mapa) {
+  const boton = $('#exportar-png');
+  const traducir = () => { boton.title = t('png.titulo'); };
+  traducir();
+  alCambiarIdioma(traducir);
+  boton.addEventListener('click', async () => {
+    boton.disabled = true;
+    avisar(t('png.generando'), 'info');
+    try {
+      await exportarPNG(mapa, { titulo: t('app.titulo') });
+      avisar(t('png.ok'));
+    } catch (err) {
+      avisar(t(err.message === 'cors' ? 'png.error.cors' : 'png.error.otro'), 'error');
+    } finally {
+      boton.disabled = false;
+    }
+  });
 }
 
 const CLAVE_LATERAL = 'visor-gis.lateralOculto';
@@ -99,6 +130,7 @@ async function iniciar() {
   const mapa = crearMapa('mapa');
   crearPanelInfo(mapa, $('#mapa'));
   montarAlternarLateral(mapa);
+  montarExportar(mapa);
   crearBuscador($('#hueco-buscador'), mapa);
 
   try {

@@ -98,5 +98,11 @@
   "lt.anterior": "Fecha anterior",
   "lt.siguiente": "Fecha siguiente",
   "lt.cerrar": "Cerrar la línea de tiempo (la capa se queda en el mapa)",
-  "lt.sinCobertura": "sin imagen en esta zona"
+  "lt.sinCobertura": "sin imagen en esta zona",
+  "png.boton": "Imagen",
+  "png.titulo": "Descargar la vista actual como imagen PNG (con atribuciones y escala)",
+  "png.generando": "Generando la imagen…",
+  "png.ok": "Imagen descargada.",
+  "png.error.cors": "No se puede exportar: alguna capa añadida por URL no permite copiar sus imágenes. Ocúltala y vuelve a intentarlo.",
+  "png.error.otro": "No se pudo generar la imagen."
 }
