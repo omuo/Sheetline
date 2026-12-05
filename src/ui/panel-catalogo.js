@@ -179,7 +179,7 @@ export function crearPanelCatalogo(contenedor) {
 
 const UMBRAL_REGIONES = 20;
 
-const ORDEN_PAISES = ['propios', 'ES', 'GLOBAL', 'PT', 'FR', 'CH', 'DE', 'AT', 'BE', 'NL', 'NO', 'PL', 'CZ', 'US', 'CA', 'JP', 'AU'];
+const ORDEN_PAISES = ['propios', 'ES', 'GLOBAL', 'PT', 'FR', 'CH', 'DE', 'AT', 'BE', 'LU', 'NL', 'NO', 'PL', 'CZ', 'US', 'CA', 'BR', 'JP', 'AU'];
 function ordenPais(p) {
   const i = ORDEN_PAISES.indexOf(p);
   return i < 0 ? 100 : i;

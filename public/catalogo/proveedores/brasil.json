@@ -1,0 +1,89 @@
+{
+ "id": "brasil",
+ "nombre": {
+  "es": "Brasil · IBGE",
+  "en": "Brazil · IBGE"
+ },
+ "pais": "BR",
+ "servicios": [
+  {
+   "id": "br-ibge-base",
+   "tipo": "WMS",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/wms",
+   "categoria": "topografico",
+   "atribucion": "© IBGE",
+   "extension": [
+    -74.5,
+    -34,
+    -34.5,
+    5.5
+   ],
+   "consulta": true,
+   "infoFormato": "text/plain",
+   "capas": [
+    {
+     "id": "CCAR:bc250_2025",
+     "titulo": {
+      "es": "Brasil: base cartográfica 1:250 000 (2025)",
+      "en": "Brazil: 1:250,000 base map (2025)"
+     },
+     "minZoom": 8
+    },
+    {
+     "id": "CCAR:BC250_2025_lml_area_politico_administrativa_a",
+     "titulo": {
+      "es": "Brasil: límites municipales",
+      "en": "Brazil: municipal boundaries"
+     },
+     "minZoom": 6,
+     "categoria": "limites"
+    }
+   ]
+  },
+  {
+   "id": "br-ibge-tematico",
+   "tipo": "WMS",
+   "url": "https://geoservicos.ibge.gov.br/geoserver/wms",
+   "categoria": "tematico",
+   "atribucion": "© IBGE · BDIA",
+   "extension": [
+    -74.5,
+    -34,
+    -34.5,
+    5.5
+   ],
+   "consulta": true,
+   "infoFormato": "text/plain",
+   "capas": [
+    {
+     "id": "BDIA:gpc_vege",
+     "titulo": {
+      "es": "Brasil: vegetación",
+      "en": "Brazil: vegetation"
+     }
+    },
+    {
+     "id": "BDIA:gpc_geol",
+     "titulo": {
+      "es": "Brasil: geología",
+      "en": "Brazil: geology"
+     }
+    },
+    {
+     "id": "BDIA:gpc_geom",
+     "titulo": {
+      "es": "Brasil: geomorfología",
+      "en": "Brazil: geomorphology"
+     }
+    },
+    {
+     "id": "BDIA:gpc_pedo",
+     "titulo": {
+      "es": "Brasil: suelos (pedología)",
+      "en": "Brazil: soils (pedology)"
+     }
+    }
+   ]
+  }
+ ]
+}

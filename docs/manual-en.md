@@ -40,7 +40,7 @@ When you come back, everything is as you left it: layers, opacity and map area.
 
 ![Catalogue grouped by country](img/en/02-catalogo.png)
 
-The catalogue holds **127 layers**, grouped first by **country** and then by **type**: base maps, topographic, orthophotos, historical, elevation, boundaries and thematic. Spain's historical layers are further split by region (national IGN, Catalonia, Andalusia, Navarre, Basque Country, Balearic Islands and Galicia).
+The catalogue holds **148 layers**, grouped first by **country** and then by **type**: base maps, topographic, orthophotos, historical, elevation, boundaries and thematic. Spain's historical layers are further split by region (national IGN, Catalonia, Andalusia, Navarre, Basque Country, Balearic Islands and Galicia).
 
 - Press **+** to add a layer. Layers already on the map show **✓**.
 - Use **Filter layers…** to search by name or year, e.g. "1956".

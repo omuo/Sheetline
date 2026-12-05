@@ -74,7 +74,7 @@ export function crearPanelInfo(mapa, contenedorMapa) {
     // Coordenadas y cota
     const utm = aUtm(ultimo.lonlat);
     const tabla = el('table', 'tabla-info');
-    fila(tabla, t('info.geograficas'), formatoGeografico(ultimo.lonlat));
+    fila(tabla, t('info.geograficas', { datum: datumDe(ultimo.lonlat) }), formatoGeografico(ultimo.lonlat));
     fila(tabla, `UTM ${utm.huso}${utm.hemisferio}`, `${utm.x.toLocaleString()} · ${utm.y.toLocaleString()}`);
     if (ultimo.cota !== null) fila(tabla, t('info.cota'), `${Math.round(ultimo.cota).toLocaleString()} m`);
     panel.append(tabla);
@@ -138,4 +138,9 @@ function el(tag, clase, texto) {
   if (clase) e.className = clase;
   if (texto !== undefined) e.textContent = texto;
   return e;
+}
+
+/** ETRS89 en Europa (coincide con WGS84 a efectos de visualización); WGS84 en el resto del mundo. */
+function datumDe([lon, lat]) {
+  return lon > -32 && lon < 45 && lat > 27 && lat < 72 ? 'ETRS89' : 'WGS84';
 }

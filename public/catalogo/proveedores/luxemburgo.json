@@ -1,0 +1,176 @@
+{
+ "id": "luxemburgo",
+ "nombre": {
+  "es": "Luxemburgo · ACT (geoportail.lu)",
+  "en": "Luxembourg · ACT (geoportail.lu)"
+ },
+ "pais": "LU",
+ "servicios": [
+  {
+   "id": "lu-act",
+   "tipo": "XYZ",
+   "url": "https://wmts1.geoportail.lu/opendata/wmts/",
+   "categoria": "ortofoto",
+   "atribucion": "© ACT Luxembourg · CC0",
+   "extension": [
+    5.7,
+    49.4,
+    6.55,
+    50.2
+   ],
+   "minZoom": 8,
+   "capas": [
+    {
+     "id": "ortho_latest",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto más reciente",
+      "en": "Luxembourg: latest orthophoto"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_latest/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "ortofoto"
+    },
+    {
+     "id": "ortho_2022",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2022",
+      "en": "Luxembourg: orthophoto 2022"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2022/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_2019",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2019",
+      "en": "Luxembourg: orthophoto 2019"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2019/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_2016",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2016",
+      "en": "Luxembourg: orthophoto 2016"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2016/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_2013",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2013",
+      "en": "Luxembourg: orthophoto 2013"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2013/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_2010",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2010",
+      "en": "Luxembourg: orthophoto 2010"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2010/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_2007",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2007",
+      "en": "Luxembourg: orthophoto 2007"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2007/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_2004",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2004",
+      "en": "Luxembourg: orthophoto 2004"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2004/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_2001",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 2001",
+      "en": "Luxembourg: orthophoto 2001"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_2001/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "historico"
+    },
+    {
+     "id": "ortho_1967",
+     "titulo": {
+      "es": "Luxemburgo: ortofoto 1967",
+      "en": "Luxembourg: orthophoto 1967"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/ortho_1967/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.jpeg",
+     "maxZoom": 18,
+     "categoria": "historico"
+    },
+    {
+     "id": "topomap",
+     "titulo": {
+      "es": "Luxemburgo: mapa topográfico",
+      "en": "Luxembourg: topographic map"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/topomap/GLOBAL_WEBMERCATOR/{z}/{x}/{y}.png",
+     "maxZoom": 19,
+     "categoria": "mapa-base"
+    },
+    {
+     "id": "topo_20k",
+     "titulo": {
+      "es": "Luxemburgo: mapa topográfico 1:20 000",
+      "en": "Luxembourg: topographic map 1:20,000"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/topo_20k/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.png",
+     "maxZoom": 17,
+     "categoria": "topografico"
+    },
+    {
+     "id": "topo_50k",
+     "titulo": {
+      "es": "Luxemburgo: mapa topográfico 1:50 000",
+      "en": "Luxembourg: topographic map 1:50,000"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/topo_50k/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.png",
+     "maxZoom": 16,
+     "categoria": "topografico"
+    },
+    {
+     "id": "topo_100k",
+     "titulo": {
+      "es": "Luxemburgo: mapa topográfico 1:100 000",
+      "en": "Luxembourg: topographic map 1:100,000"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/topo_100k/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.png",
+     "maxZoom": 15,
+     "categoria": "topografico"
+    },
+    {
+     "id": "communes",
+     "titulo": {
+      "es": "Luxemburgo: municipios",
+      "en": "Luxembourg: municipalities"
+     },
+     "url": "https://wmts1.geoportail.lu/opendata/wmts/communes/GLOBAL_WEBMERCATOR_4_V3/{z}/{x}/{y}.png",
+     "maxZoom": 19,
+     "categoria": "limites"
+    }
+   ]
+  }
+ ]
+}

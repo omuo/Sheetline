@@ -32,7 +32,7 @@ Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vue
 
 | | |
 |---|---|
-| **Catálogo** | 127 capas listas para usar, agrupadas por país y por categoría, con filtro de texto. |
+| **Catálogo** | 148 capas listas para usar, agrupadas por país y por categoría, con filtro de texto. |
 | **Panel de capas** | Mostrar u ocultar, opacidad, reordenar arrastrando y quitar. |
 | **Comparar** | Cortinilla (una línea que se desliza) o vista doble (dos mapas sincronizados lado a lado) para ver una capa frente a las de debajo. |
 | **Medir** | Distancias y áreas con cálculo geodésico. |
@@ -60,8 +60,10 @@ Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vue
 | **PDOK** (Países Bajos) | Mapa base BRT, ortofoto actual y 2016 | CC0 / CC BY 4.0 |
 | **USGS y NOAA** (Estados Unidos) | Mapa topográfico, ortoimagen e hidrografía (The National Map) y cartas náuticas (no aptas para navegación) | Dominio público |
 | **NRCan** (Canadá) | Mapa base CBMT | Open Government Licence – Canada |
+| **IBGE** (Brasil) | Base cartográfica 1:250 000 (2025), límites municipales y mapas de vegetación, geología, geomorfología y suelos | Con atribución al IBGE |
 | **basemap.at** (Austria) | Mapa base y ortofoto | CC BY 4.0 |
 | **NGI** (Bélgica) | Mapa topográfico CartoWeb | Con atribución a NGI-IGN |
+| **ACT** (Luxemburgo) | Mapa topográfico y mapas 1:20 000, 1:50 000 y 1:100 000, ortofoto más reciente, ortofotos históricas de 1967, 2001, 2004, 2007, 2010, 2013, 2016, 2019 y 2022, municipios | CC0 |
 | **Kartverket** (Noruega) | Mapa topográfico | CC BY 4.0 |
 | **GUGiK** (Polonia) y **ČÚZK** (Chequia) | Ortofotos | Con atribución |
 | **GSI** (Japón) | Mapa estándar, ortofoto actual y fotos aéreas de 1945-50, 1961-69 y 1974-78 | Con atribución al GSI |
@@ -173,7 +175,7 @@ For anyone who uses QGIS only to **view and combine official layers** (orthophot
 
 | | |
 |---|---|
-| **Catalogue** | 127 ready-to-use layers, grouped by country and by category, with a text filter. |
+| **Catalogue** | 148 ready-to-use layers, grouped by country and by category, with a text filter. |
 | **Layer panel** | Show or hide, opacity, drag to reorder and remove. |
 | **Compare** | Swipe (a sliding line) or side-by-side view (two synchronised maps) to see one layer against the ones below it. |
 | **Measure** | Distances and areas with geodesic calculation. |
@@ -201,8 +203,10 @@ For anyone who uses QGIS only to **view and combine official layers** (orthophot
 | **PDOK** (Netherlands) | BRT base map, current and 2016 orthophoto | CC0 / CC BY 4.0 |
 | **USGS and NOAA** (United States) | Topographic map, orthoimagery and hydrography (The National Map) and nautical charts (not for navigation) | Public domain |
 | **NRCan** (Canada) | CBMT base map | Open Government Licence – Canada |
+| **IBGE** (Brazil) | 1:250,000 base map (2025), municipal boundaries and vegetation, geology, geomorphology and soil maps | With attribution to IBGE |
 | **basemap.at** (Austria) | Base map and orthophoto | CC BY 4.0 |
 | **NGI** (Belgium) | CartoWeb topographic map | With attribution to NGI-IGN |
+| **ACT** (Luxembourg) | Topographic map and 1:20,000, 1:50,000 and 1:100,000 maps, latest orthophoto, historical orthophotos from 1967, 2001, 2004, 2007, 2010, 2013, 2016, 2019 and 2022, municipalities | CC0 |
 | **Kartverket** (Norway) | Topographic map | CC BY 4.0 |
 | **GUGiK** (Poland) and **ČÚZK** (Czechia) | Orthophotos | With attribution |
 | **GSI** (Japan) | Standard map, current orthophoto and aerial photos from 1945-50, 1961-69 and 1974-78 | With attribution to GSI |

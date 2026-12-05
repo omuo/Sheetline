@@ -40,7 +40,7 @@ Al volver al visor, todo queda como lo dejaste: capas, transparencias y zona del
 
 ![Catálogo agrupado por países](img/es/02-catalogo.png)
 
-El catálogo reúne **127 capas** agrupadas primero por **país** y después por **tipo**: mapas base, topográficos, ortofotos, históricos, elevaciones, límites y temáticos. Los históricos de España se dividen además por región (IGN nacional, Cataluña, Andalucía, Navarra, País Vasco, Baleares y Galicia).
+El catálogo reúne **148 capas** agrupadas primero por **país** y después por **tipo**: mapas base, topográficos, ortofotos, históricos, elevaciones, límites y temáticos. Los históricos de España se dividen además por región (IGN nacional, Cataluña, Andalucía, Navarra, País Vasco, Baleares y Galicia).
 
 - Pulsa **+** para añadir una capa al mapa. Las que ya están en el mapa muestran **✓**.
 - Usa **Filtrar capas…** para buscar por nombre o año, por ejemplo «1956» o «catastrones».

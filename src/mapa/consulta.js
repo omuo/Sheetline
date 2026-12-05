@@ -166,7 +166,7 @@ function deHtml(texto) {
   return textoVisible ? { tipo: 'html', html: sinComentarios } : { tipo: 'vacio' };
 }
 
-const OCULTAS = /^(geom|geometry|the_geom|shape|bbox|boundedBy|gml_id|ruta_servidor|ruta_ftp|gcpfile)$/i;
+const OCULTAS = /^(geom|geometry|the_geom|shape|bbox|boundedBy|gml_id|ruta_servidor|ruta_ftp|gcpfile|GRAY_INDEX)$/i;
 
 function limpiarPropiedades(props) {
   const res = {};
