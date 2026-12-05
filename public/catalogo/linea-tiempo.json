@@ -1,0 +1,311 @@
+{
+ "version": 1,
+ "pasos": [
+  {
+   "etiqueta": "1929-1930",
+   "servicio": "idee-fototeca",
+   "capa": "ruizDeAlda_1929_30",
+   "titulo": {
+    "es": "Ruiz de Alda (cuenca del Segura)",
+    "en": "Ruiz de Alda (Segura basin)"
+   }
+  },
+  {
+   "etiqueta": "1930-1936",
+   "servicio": "idee-fototeca",
+   "capa": "anos30",
+   "titulo": {
+    "es": "Vuelos años 30",
+    "en": "1930s flights"
+   }
+  },
+  {
+   "etiqueta": "1941-1948",
+   "servicio": "idee-fototeca",
+   "capa": "anos40",
+   "titulo": {
+    "es": "Vuelos años 40",
+    "en": "1940s flights"
+   }
+  },
+  {
+   "etiqueta": "1945-1946",
+   "servicio": "idee-fototeca",
+   "capa": "americano_serie_a",
+   "titulo": {
+    "es": "Americano Serie A",
+    "en": "American Series A"
+   }
+  },
+  {
+   "etiqueta": "1950-1959",
+   "servicio": "idee-fototeca",
+   "capa": "anos50",
+   "titulo": {
+    "es": "Vuelos años 50",
+    "en": "1950s flights"
+   }
+  },
+  {
+   "etiqueta": "1956-1957",
+   "servicio": "ign-pnoa-historico",
+   "capa": "AMS_1956-1957",
+   "titulo": {
+    "es": "Americano Serie B (ortofoto)",
+    "en": "American Series B (orthophoto)"
+   }
+  },
+  {
+   "etiqueta": "1967-1968",
+   "servicio": "idee-fototeca",
+   "capa": "americano_serie_c",
+   "titulo": {
+    "es": "Americano Serie C",
+    "en": "American Series C"
+   }
+  },
+  {
+   "etiqueta": "1973-1986",
+   "servicio": "ign-pnoa-historico",
+   "capa": "Interministerial_1973-1986",
+   "titulo": {
+    "es": "Interministerial (ortofoto)",
+    "en": "Interministerial (orthophoto)"
+   }
+  },
+  {
+   "etiqueta": "1981-1986",
+   "servicio": "ign-pnoa-historico",
+   "capa": "Nacional_1981-1986",
+   "titulo": {
+    "es": "Nacional (ortofoto)",
+    "en": "National (orthophoto)"
+   }
+  },
+  {
+   "etiqueta": "1989-1991",
+   "servicio": "idee-fototeca",
+   "capa": "costas_1989_91",
+   "titulo": {
+    "es": "Costas",
+    "en": "Coasts"
+   }
+  },
+  {
+   "etiqueta": "1997-1998",
+   "servicio": "ign-pnoa-historico",
+   "capa": "OLISTAT",
+   "titulo": {
+    "es": "OLISTAT",
+    "en": "OLISTAT"
+   }
+  },
+  {
+   "etiqueta": "1997-2003",
+   "servicio": "ign-pnoa-historico",
+   "capa": "SIGPAC",
+   "titulo": {
+    "es": "SIGPAC",
+    "en": "SIGPAC"
+   }
+  },
+  {
+   "etiqueta": "2004",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2004",
+   "titulo": {
+    "es": "PNOA 2004",
+    "en": "PNOA 2004"
+   }
+  },
+  {
+   "etiqueta": "2005",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2005",
+   "titulo": {
+    "es": "PNOA 2005",
+    "en": "PNOA 2005"
+   }
+  },
+  {
+   "etiqueta": "2006",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2006",
+   "titulo": {
+    "es": "PNOA 2006",
+    "en": "PNOA 2006"
+   }
+  },
+  {
+   "etiqueta": "2007",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2007",
+   "titulo": {
+    "es": "PNOA 2007",
+    "en": "PNOA 2007"
+   }
+  },
+  {
+   "etiqueta": "2008",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2008",
+   "titulo": {
+    "es": "PNOA 2008",
+    "en": "PNOA 2008"
+   }
+  },
+  {
+   "etiqueta": "2009",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2009",
+   "titulo": {
+    "es": "PNOA 2009",
+    "en": "PNOA 2009"
+   }
+  },
+  {
+   "etiqueta": "2010",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2010",
+   "titulo": {
+    "es": "PNOA 2010",
+    "en": "PNOA 2010"
+   }
+  },
+  {
+   "etiqueta": "2011",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2011",
+   "titulo": {
+    "es": "PNOA 2011",
+    "en": "PNOA 2011"
+   }
+  },
+  {
+   "etiqueta": "2012",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2012",
+   "titulo": {
+    "es": "PNOA 2012",
+    "en": "PNOA 2012"
+   }
+  },
+  {
+   "etiqueta": "2013",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2013",
+   "titulo": {
+    "es": "PNOA 2013",
+    "en": "PNOA 2013"
+   }
+  },
+  {
+   "etiqueta": "2014",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2014",
+   "titulo": {
+    "es": "PNOA 2014",
+    "en": "PNOA 2014"
+   }
+  },
+  {
+   "etiqueta": "2015",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2015",
+   "titulo": {
+    "es": "PNOA 2015",
+    "en": "PNOA 2015"
+   }
+  },
+  {
+   "etiqueta": "2016",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2016",
+   "titulo": {
+    "es": "PNOA 2016",
+    "en": "PNOA 2016"
+   }
+  },
+  {
+   "etiqueta": "2017",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2017",
+   "titulo": {
+    "es": "PNOA 2017",
+    "en": "PNOA 2017"
+   }
+  },
+  {
+   "etiqueta": "2018",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2018",
+   "titulo": {
+    "es": "PNOA 2018",
+    "en": "PNOA 2018"
+   }
+  },
+  {
+   "etiqueta": "2019",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2019",
+   "titulo": {
+    "es": "PNOA 2019",
+    "en": "PNOA 2019"
+   }
+  },
+  {
+   "etiqueta": "2020",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2020",
+   "titulo": {
+    "es": "PNOA 2020",
+    "en": "PNOA 2020"
+   }
+  },
+  {
+   "etiqueta": "2021",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2021",
+   "titulo": {
+    "es": "PNOA 2021",
+    "en": "PNOA 2021"
+   }
+  },
+  {
+   "etiqueta": "2022",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2022",
+   "titulo": {
+    "es": "PNOA 2022",
+    "en": "PNOA 2022"
+   }
+  },
+  {
+   "etiqueta": "2023",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2023",
+   "titulo": {
+    "es": "PNOA 2023",
+    "en": "PNOA 2023"
+   }
+  },
+  {
+   "etiqueta": "2024",
+   "servicio": "ign-pnoa-historico",
+   "capa": "PNOA2024",
+   "titulo": {
+    "es": "PNOA 2024",
+    "en": "PNOA 2024"
+   }
+  },
+  {
+   "etiqueta": "Actual",
+   "servicio": "ign-pnoa-ma",
+   "capa": "OI.OrthoimageCoverage",
+   "titulo": {
+    "es": "PNOA máxima actualidad",
+    "en": "PNOA latest"
+   }
+  }
+ ]
+}

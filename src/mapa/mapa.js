@@ -59,6 +59,14 @@ function sincronizar(estado) {
   estado.capas.forEach((c, indice) => {
     vivos.add(c.uid);
     let capa = capasOL.get(c.uid);
+    const clave = `${c.servicio}\u0000${c.capa}`;
+    if (capa && capa.get('clave') !== clave) {
+      // La entrada ha cambiado de capa (línea de tiempo): se sustituye
+      mapa.removeLayer(capa);
+      capa.getSource()?.dispose?.();
+      capasOL.delete(c.uid);
+      capa = null;
+    }
     if (!capa) {
       const def = getDefinicionCapa(c.servicio, c.capa);
       if (!def) return;
@@ -68,6 +76,7 @@ function sincronizar(estado) {
         console.error(err);
         return;
       }
+      capa.set('clave', clave);
       capasOL.set(c.uid, capa);
       mapa.addLayer(capa);
     }

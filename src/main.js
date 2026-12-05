@@ -12,6 +12,7 @@ import { crearPanelCatalogo } from './ui/panel-catalogo.js';
 import { crearPanelColecciones } from './ui/panel-colecciones.js';
 import { crearPanelInfo } from './ui/panel-info.js';
 import { crearBuscador } from './ui/buscador.js';
+import { crearLineaTiempo } from './ui/linea-tiempo.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -115,6 +116,7 @@ async function iniciar() {
 
   await restaurarEstado();
   persistirCambios();
+  crearLineaTiempo($('#mapa'), $('#abrir-linea'), mapa);
 
   // Si se pega otro enlace del visor en la misma pestaña
   window.addEventListener('hashchange', () => {

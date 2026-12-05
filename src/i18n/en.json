@@ -89,5 +89,14 @@
   "buscar.grupo.toponimos": "Peaks, rivers, places… (IGN Gazetteer)",
   "buscar.buscando": "Searching…",
   "lateral.ocultar": "Hide the panel (map only)",
-  "lateral.mostrar": "Show the panel"
+  "lateral.mostrar": "Show the panel",
+  "lt.boton": "Timeline",
+  "lt.titulo": "Timeline of orthophotos and historical flights",
+  "lt.hoy": "Today",
+  "lt.reproducir": "Play",
+  "lt.pausa": "Pause",
+  "lt.anterior": "Previous date",
+  "lt.siguiente": "Next date",
+  "lt.cerrar": "Close the timeline (the layer stays on the map)",
+  "lt.sinCobertura": "no imagery in this area"
 }

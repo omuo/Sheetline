@@ -89,5 +89,14 @@
   "buscar.grupo.toponimos": "Picos, ríos, parajes… (Nomenclátor IGN)",
   "buscar.buscando": "Buscando…",
   "lateral.ocultar": "Ocultar el panel (ver solo el mapa)",
-  "lateral.mostrar": "Mostrar el panel"
+  "lateral.mostrar": "Mostrar el panel",
+  "lt.boton": "Línea de tiempo",
+  "lt.titulo": "Línea de tiempo de ortofotos y vuelos históricos",
+  "lt.hoy": "Hoy",
+  "lt.reproducir": "Reproducir",
+  "lt.pausa": "Pausa",
+  "lt.anterior": "Fecha anterior",
+  "lt.siguiente": "Fecha siguiente",
+  "lt.cerrar": "Cerrar la línea de tiempo (la capa se queda en el mapa)",
+  "lt.sinCobertura": "sin imagen en esta zona"
 }

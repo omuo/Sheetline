@@ -36,6 +36,7 @@ export function anadirCapa(servicio, capa, opciones = {}) {
     capa,
     visible: opciones.visible ?? true,
     opacidad: opciones.opacidad ?? 1,
+    ...(opciones.linea ? { linea: true } : {}),
   };
   estado.capas.push(nueva);
   emitir();

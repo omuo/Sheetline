@@ -47,7 +47,7 @@ export function crearPanelCapas(contenedor) {
     chk.title = t('capas.visible');
     chk.addEventListener('change', () => actualizarCapa(c.uid, { visible: chk.checked }));
 
-    const nombre = el('span', 'nombre', def ? tx(def.capa.titulo) : `${c.servicio}:${c.capa}`);
+    const nombre = el('span', 'nombre', `${c.linea ? '🕒 ' : ''}${def ? tx(def.capa.titulo) : `${c.servicio}:${c.capa}`}`);
     nombre.title = def ? `${tx(def.capa.titulo)}\n${def.servicio.url}` : '';
 
     const quitar = el('button', 'quitar', '×');
