@@ -9,10 +9,21 @@
   </head>
   <body>
     <header class="cabecera">
-      <h1>Visor GIS</h1>
-      <span class="version">fase 0</span>
+      <h1 id="titulo">Visor GIS</h1>
+      <span class="version">v0.2 · fase 1</span>
+      <select id="selector-idioma" aria-label="Idioma / Language"></select>
     </header>
-    <div id="mapa"></div>
+    <main class="contenido">
+      <aside class="lateral">
+        <nav class="pestanas">
+          <button type="button" data-panel="panel-capas" data-i18n="pestana.capas">Capas</button>
+          <button type="button" data-panel="panel-catalogo" data-i18n="pestana.catalogo">Catálogo</button>
+        </nav>
+        <section id="panel-capas" class="panel"></section>
+        <section id="panel-catalogo" class="panel" hidden></section>
+      </aside>
+      <div id="mapa"></div>
+    </main>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

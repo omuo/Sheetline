@@ -1,0 +1,66 @@
+/**
+ * Estado central del visor.
+ * capas: array ordenado de abajo (índice 0) a arriba (último).
+ * Cada capa activa: { uid, servicio, capa, visible, opacidad }
+ */
+
+const oyentes = new Set();
+let siguienteUid = 1;
+
+const estado = {
+  capas: [],
+};
+
+/** cambio: información opcional sobre qué ha cambiado, p. ej. { soloOpacidad: true } */
+function emitir(cambio = {}) {
+  oyentes.forEach((fn) => fn(estado, cambio));
+}
+
+export function getEstado() {
+  return estado;
+}
+
+export function suscribir(fn) {
+  oyentes.add(fn);
+  return () => oyentes.delete(fn);
+}
+
+export function anadirCapa(servicio, capa, opciones = {}) {
+  const nueva = {
+    uid: siguienteUid++,
+    servicio,
+    capa,
+    visible: opciones.visible ?? true,
+    opacidad: opciones.opacidad ?? 1,
+  };
+  estado.capas.push(nueva);
+  emitir();
+  return nueva.uid;
+}
+
+export function quitarCapa(uid) {
+  estado.capas = estado.capas.filter((c) => c.uid !== uid);
+  emitir();
+}
+
+export function actualizarCapa(uid, cambios) {
+  const c = estado.capas.find((x) => x.uid === uid);
+  if (!c) return;
+  Object.assign(c, cambios);
+  const claves = Object.keys(cambios);
+  emitir({ uid, soloOpacidad: claves.length === 1 && claves[0] === 'opacidad' });
+}
+
+/** Mueve una capa a la posición `destino` del array (0 = abajo del todo). */
+export function moverCapa(uid, destino) {
+  const i = estado.capas.findIndex((c) => c.uid === uid);
+  if (i < 0) return;
+  const [c] = estado.capas.splice(i, 1);
+  const d = Math.max(0, Math.min(destino, estado.capas.length));
+  estado.capas.splice(d, 0, c);
+  emitir();
+}
+
+export function estaEnMapa(servicio, capa) {
+  return estado.capas.some((c) => c.servicio === servicio && c.capa === capa);
+}

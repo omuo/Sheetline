@@ -1,0 +1,561 @@
+{
+ "id": "ign",
+ "nombre": {
+  "es": "Instituto Geográfico Nacional / IDEE",
+  "en": "Spanish National Geographic Institute / IDEE"
+ },
+ "pais": "ES",
+ "servicios": [
+  {
+   "id": "ign-base",
+   "tipo": "WMTS",
+   "url": "https://www.ign.es/wmts/ign-base",
+   "categoria": "mapa-base",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "capas": [
+    {
+     "id": "IGNBaseTodo",
+     "titulo": {
+      "es": "IGN Base (callejero)",
+      "en": "IGN Base (street map)"
+     },
+     "formato": "image/jpeg"
+    },
+    {
+     "id": "IGNBase-gris",
+     "titulo": {
+      "es": "IGN Base gris",
+      "en": "IGN Base grey"
+     },
+     "formato": "image/jpeg"
+    },
+    {
+     "id": "IGNBaseSimplificado",
+     "titulo": {
+      "es": "IGN Base simplificado",
+      "en": "IGN Base simplified"
+     },
+     "formato": "image/png"
+    },
+    {
+     "id": "IGNBaseOrto",
+     "titulo": {
+      "es": "Rótulos y viales para ortofoto",
+      "en": "Labels and roads for orthophoto"
+     },
+     "formato": "image/png",
+     "categoria": "tematico"
+    }
+   ]
+  },
+  {
+   "id": "ign-mapa-raster",
+   "tipo": "WMTS",
+   "url": "https://www.ign.es/wmts/mapa-raster",
+   "categoria": "topografico",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "capas": [
+    {
+     "id": "MTN",
+     "titulo": {
+      "es": "Mapa Topográfico Nacional (MTN)",
+      "en": "National Topographic Map (MTN)"
+     },
+     "formato": "image/jpeg"
+    }
+   ]
+  },
+  {
+   "id": "ign-pnoa-ma",
+   "tipo": "WMTS",
+   "url": "https://www.ign.es/wmts/pnoa-ma",
+   "categoria": "ortofoto",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "capas": [
+    {
+     "id": "OI.OrthoimageCoverage",
+     "titulo": {
+      "es": "PNOA máxima actualidad (y Sentinel-2 a escala pequeña)",
+      "en": "PNOA latest orthophoto (Sentinel-2 at small scales)"
+     },
+     "formato": "image/jpeg"
+    }
+   ]
+  },
+  {
+   "id": "ign-primera-edicion",
+   "tipo": "WMTS",
+   "url": "https://www.ign.es/wmts/primera-edicion-mtn",
+   "categoria": "historico",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "capas": [
+    {
+     "id": "mtn50-edicion1",
+     "titulo": {
+      "es": "Primera edición MTN50",
+      "en": "MTN50 first edition"
+     },
+     "formato": "image/jpeg",
+     "maxZoom": 19
+    },
+    {
+     "id": "mtn25-edicion1",
+     "titulo": {
+      "es": "Primera edición MTN25",
+      "en": "MTN25 first edition"
+     },
+     "formato": "image/jpeg",
+     "maxZoom": 19
+    },
+    {
+     "id": "catastrones",
+     "titulo": {
+      "es": "Minutas MTN50 (catastrones, 1910-1970)",
+      "en": "MTN50 drafts (catastrones, 1910-1970)"
+     },
+     "formato": "image/jpeg",
+     "maxZoom": 19
+    }
+   ]
+  },
+  {
+   "id": "ign-minutas",
+   "tipo": "WMS",
+   "url": "https://www.ign.es/wms/minutas-cartograficas",
+   "categoria": "historico",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "consulta": true,
+   "capas": [
+    {
+     "id": "Minutas",
+     "titulo": {
+      "es": "Planimetrías y minutas cartográficas (s. XIX)",
+      "en": "Planimetries and cartographic drafts (19th c.)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ign-pnoa-historico",
+   "tipo": "WMS",
+   "url": "https://www.ign.es/wms/pnoa-historico",
+   "categoria": "historico",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "consulta": true,
+   "capas": [
+    {
+     "id": "AMS_1956-1957",
+     "titulo": {
+      "es": "Vuelo Americano Serie B (1956-1957)",
+      "en": "American flight Series B (1956-1957)"
+     }
+    },
+    {
+     "id": "Interministerial_1973-1986",
+     "titulo": {
+      "es": "Vuelo Interministerial (1973-1986)",
+      "en": "Interministerial flight (1973-1986)"
+     }
+    },
+    {
+     "id": "Nacional_1981-1986",
+     "titulo": {
+      "es": "Vuelo Nacional (1981-1986)",
+      "en": "National flight (1981-1986)"
+     }
+    },
+    {
+     "id": "OLISTAT",
+     "titulo": {
+      "es": "OLISTAT (1997-1998)",
+      "en": "OLISTAT (1997-1998)"
+     }
+    },
+    {
+     "id": "SIGPAC",
+     "titulo": {
+      "es": "SIGPAC (1997-2003)",
+      "en": "SIGPAC (1997-2003)"
+     }
+    },
+    {
+     "id": "PNOA2024",
+     "titulo": {
+      "es": "PNOA 2024",
+      "en": "PNOA 2024"
+     }
+    },
+    {
+     "id": "PNOA2023",
+     "titulo": {
+      "es": "PNOA 2023",
+      "en": "PNOA 2023"
+     }
+    },
+    {
+     "id": "PNOA2022",
+     "titulo": {
+      "es": "PNOA 2022",
+      "en": "PNOA 2022"
+     }
+    },
+    {
+     "id": "PNOA2021",
+     "titulo": {
+      "es": "PNOA 2021",
+      "en": "PNOA 2021"
+     }
+    },
+    {
+     "id": "PNOA2020",
+     "titulo": {
+      "es": "PNOA 2020",
+      "en": "PNOA 2020"
+     }
+    },
+    {
+     "id": "PNOA2019",
+     "titulo": {
+      "es": "PNOA 2019",
+      "en": "PNOA 2019"
+     }
+    },
+    {
+     "id": "PNOA2018",
+     "titulo": {
+      "es": "PNOA 2018",
+      "en": "PNOA 2018"
+     }
+    },
+    {
+     "id": "PNOA2017",
+     "titulo": {
+      "es": "PNOA 2017",
+      "en": "PNOA 2017"
+     }
+    },
+    {
+     "id": "PNOA2016",
+     "titulo": {
+      "es": "PNOA 2016",
+      "en": "PNOA 2016"
+     }
+    },
+    {
+     "id": "PNOA2015",
+     "titulo": {
+      "es": "PNOA 2015",
+      "en": "PNOA 2015"
+     }
+    },
+    {
+     "id": "PNOA2014",
+     "titulo": {
+      "es": "PNOA 2014",
+      "en": "PNOA 2014"
+     }
+    },
+    {
+     "id": "PNOA2013",
+     "titulo": {
+      "es": "PNOA 2013",
+      "en": "PNOA 2013"
+     }
+    },
+    {
+     "id": "PNOA2012",
+     "titulo": {
+      "es": "PNOA 2012",
+      "en": "PNOA 2012"
+     }
+    },
+    {
+     "id": "PNOA2011",
+     "titulo": {
+      "es": "PNOA 2011",
+      "en": "PNOA 2011"
+     }
+    },
+    {
+     "id": "PNOA2010",
+     "titulo": {
+      "es": "PNOA 2010",
+      "en": "PNOA 2010"
+     }
+    },
+    {
+     "id": "PNOA2009",
+     "titulo": {
+      "es": "PNOA 2009",
+      "en": "PNOA 2009"
+     }
+    },
+    {
+     "id": "PNOA2008",
+     "titulo": {
+      "es": "PNOA 2008",
+      "en": "PNOA 2008"
+     }
+    },
+    {
+     "id": "PNOA2007",
+     "titulo": {
+      "es": "PNOA 2007",
+      "en": "PNOA 2007"
+     }
+    },
+    {
+     "id": "PNOA2006",
+     "titulo": {
+      "es": "PNOA 2006",
+      "en": "PNOA 2006"
+     }
+    },
+    {
+     "id": "PNOA2005",
+     "titulo": {
+      "es": "PNOA 2005",
+      "en": "PNOA 2005"
+     }
+    },
+    {
+     "id": "PNOA2004",
+     "titulo": {
+      "es": "PNOA 2004",
+      "en": "PNOA 2004"
+     }
+    }
+   ]
+  },
+  {
+   "id": "idee-fototeca",
+   "tipo": "WMS",
+   "url": "https://wms-fototeca.idee.es/fototeca",
+   "categoria": "historico",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "consulta": true,
+   "capas": [
+    {
+     "id": "ruizDeAlda_1929_30",
+     "titulo": {
+      "es": "Fototeca: Ruiz de Alda, Cuenca del Segura (1929-1930)",
+      "en": "Photo library: Ruiz de Alda, Segura basin (1929-1930)"
+     }
+    },
+    {
+     "id": "anos30",
+     "titulo": {
+      "es": "Fototeca: vuelos años 30 (1930-1936)",
+      "en": "Photo library: 1930s flights (1930-1936)"
+     }
+    },
+    {
+     "id": "anos40",
+     "titulo": {
+      "es": "Fototeca: vuelos años 40 (1941-1948)",
+      "en": "Photo library: 1940s flights (1941-1948)"
+     }
+    },
+    {
+     "id": "americano_serie_a",
+     "titulo": {
+      "es": "Fototeca: Americano Serie A (1945-1946)",
+      "en": "Photo library: American Series A (1945-1946)"
+     }
+    },
+    {
+     "id": "anos50",
+     "titulo": {
+      "es": "Fototeca: vuelos años 50 (1950-1959)",
+      "en": "Photo library: 1950s flights (1950-1959)"
+     }
+    },
+    {
+     "id": "americano_1956_57",
+     "titulo": {
+      "es": "Fototeca: Americano Serie B (1956-1957)",
+      "en": "Photo library: American Series B (1956-1957)"
+     }
+    },
+    {
+     "id": "americano_serie_c",
+     "titulo": {
+      "es": "Fototeca: Americano Serie C (1967-1968)",
+      "en": "Photo library: American Series C (1967-1968)"
+     }
+    },
+    {
+     "id": "interministerial_1973_86",
+     "titulo": {
+      "es": "Fototeca: Interministerial (1976-1986)",
+      "en": "Photo library: Interministerial (1976-1986)"
+     }
+    },
+    {
+     "id": "nacional_1980_86",
+     "titulo": {
+      "es": "Fototeca: Nacional (1981-1986)",
+      "en": "Photo library: National (1981-1986)"
+     }
+    },
+    {
+     "id": "costas_1989_91",
+     "titulo": {
+      "es": "Fototeca: Costas (1989-1991)",
+      "en": "Photo library: Coasts (1989-1991)"
+     }
+    },
+    {
+     "id": "quinquenal_1998_2003",
+     "titulo": {
+      "es": "Fototeca: Quinquenal (1998-2003)",
+      "en": "Photo library: Five-year flight (1998-2003)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "idee-mdt",
+   "tipo": "WMTS",
+   "url": "https://servicios.idee.es/wmts/mdt",
+   "categoria": "elevaciones",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "capas": [
+    {
+     "id": "Relieve",
+     "titulo": {
+      "es": "Sombreado del relieve",
+      "en": "Hillshade"
+     },
+     "formato": "image/jpeg",
+     "estilo": "Default"
+    },
+    {
+     "id": "EL.ElevationGridCoverage",
+     "titulo": {
+      "es": "Modelo Digital del Terreno (tintas hipsométricas)",
+      "en": "Digital Terrain Model (hypsometric tints)"
+     },
+     "formato": "image/png",
+     "estilo": "Elevaciones"
+    }
+   ]
+  },
+  {
+   "id": "idee-mdt-wms",
+   "tipo": "WMS",
+   "url": "https://servicios.idee.es/wms-inspire/mdt",
+   "categoria": "elevaciones",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "consulta": true,
+   "capas": [
+    {
+     "id": "EL.ContourLine",
+     "titulo": {
+      "es": "Curvas de nivel",
+      "en": "Contour lines"
+     }
+    },
+    {
+     "id": "EL.SpotElevation",
+     "titulo": {
+      "es": "Puntos acotados",
+      "en": "Spot elevations"
+     }
+    }
+   ]
+  },
+  {
+   "id": "idee-lidar",
+   "tipo": "WMTS",
+   "url": "https://wmts-mapa-lidar.idee.es/lidar",
+   "categoria": "elevaciones",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "capas": [
+    {
+     "id": "EL.GridCoverageDSM",
+     "titulo": {
+      "es": "Modelo Digital de Superficies LiDAR",
+      "en": "LiDAR Digital Surface Model"
+     },
+     "formato": "image/png"
+    }
+   ]
+  },
+  {
+   "id": "ign-unidades",
+   "tipo": "WMS",
+   "url": "https://www.ign.es/wms-inspire/unidades-administrativas",
+   "categoria": "limites",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "consulta": true,
+   "capas": [
+    {
+     "id": "AU.AdministrativeBoundary",
+     "titulo": {
+      "es": "Límites administrativos",
+      "en": "Administrative boundaries"
+     }
+    },
+    {
+     "id": "AU.AdministrativeUnit",
+     "titulo": {
+      "es": "Unidades administrativas",
+      "en": "Administrative units"
+     }
+    }
+   ]
+  },
+  {
+   "id": "idee-hidrografia",
+   "tipo": "WMS",
+   "url": "https://servicios.idee.es/wms-inspire/hidrografia",
+   "categoria": "tematico",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "consulta": true,
+   "capas": [
+    {
+     "id": "HY.Network",
+     "titulo": {
+      "es": "Red hidrográfica",
+      "en": "River network"
+     }
+    },
+    {
+     "id": "HY.PhysicalWaters.Waterbodies",
+     "titulo": {
+      "es": "Masas de agua",
+      "en": "Water bodies"
+     }
+    }
+   ]
+  },
+  {
+   "id": "idee-ocupacion-suelo",
+   "tipo": "WMTS",
+   "url": "https://servicios.idee.es/wmts/ocupacion-suelo",
+   "categoria": "tematico",
+   "atribucion": "© Instituto Geográfico Nacional",
+   "capas": [
+    {
+     "id": "LC.LandCoverSurfaces",
+     "titulo": {
+      "es": "Cubierta terrestre (SIOSE/CORINE)",
+      "en": "Land cover (SIOSE/CORINE)"
+     },
+     "formato": "image/png",
+     "estilo": "LC.LandCoverSurfaces.Default"
+    },
+    {
+     "id": "LU.ExistingLandUse",
+     "titulo": {
+      "es": "Usos del suelo",
+      "en": "Existing land use"
+     },
+     "formato": "image/png",
+     "estilo": "LU.ExistingLandUse.Default"
+    }
+   ]
+  }
+ ]
+}

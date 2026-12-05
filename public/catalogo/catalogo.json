@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "proveedores": [
+  "ign"
+ ],
+ "inicial": [
+  {
+   "servicio": "ign-base",
+   "capa": "IGNBaseTodo"
+  }
+ ]
+}
