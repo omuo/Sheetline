@@ -1,6 +1,6 @@
 {
   "name": "visor-gis",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Visor web ligero de servicios WMS/WMTS del IGN y otros proveedores",
   "license": "MIT",

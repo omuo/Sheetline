@@ -4,6 +4,7 @@
  * Formato:  #v=1&c=<lon>,<lat>&z=<zoom>&l=<capa>;<capa>…&s=<servicio>;<servicio>…
  *   capa     = servicio|capa|opacidad(0-100)|visible(1/0)   (de abajo a arriba)
  *   servicio = id|url-del-GetCapabilities                   (solo servicios añadidos por URL)
+ *   w        = índice-de-capa,posición(0-100)                (cortinilla activa)
  * Cada campo va con encodeURIComponent, que escapa los separadores | y ;.
  */
 import { VERSION } from './colecciones.js';
@@ -19,6 +20,9 @@ export function aFragmento(col) {
     partes.push(`l=${col.capas
       .map((c) => [enc(c.servicio), enc(c.capa), Math.round(c.opacidad * 100), c.visible ? 1 : 0].join('|'))
       .join(';')}`);
+  }
+  if (col.cortinilla && col.cortinilla.indice >= 0) {
+    partes.push(`w=${col.cortinilla.indice},${Math.round(col.cortinilla.posicion * 100)}`);
   }
   if (col.serviciosPropios.length) {
     partes.push(`s=${col.serviciosPropios.map((s) => `${enc(s.id)}|${enc(s.url)}`).join(';')}`);
@@ -50,8 +54,10 @@ export function deFragmento(hash) {
     return { id: dec(id), url: dec(url) };
   });
 
+  const [wi, wp] = params.w ? params.w.split(',').map(Number) : [NaN, NaN];
   return {
     version: VERSION,
+    cortinilla: Number.isInteger(wi) && wi >= 0 ? { indice: wi, posicion: Number.isFinite(wp) ? wp / 100 : 0.5 } : null,
     vista: Number.isFinite(lon) && Number.isFinite(lat) ? { centro: [lon, lat], zoom: Number(params.z) } : null,
     capas,
     serviciosPropios,

@@ -67,7 +67,7 @@
   "info.vacio": "Sin datos en este punto.",
   "info.error": "El servicio no respondió a la consulta.",
   "info.enlace": "Abrir enlace ↗",
-  "buscar.placeholder": "Buscar lugar, calle o topónimo en España…",
+  "buscar.placeholder": "Buscar lugar, calle, pico, río o paraje en España…",
   "buscar.sinResultados": "Sin resultados",
   "buscar.error": "El buscador no responde",
   "buscar.tipo.municipio": "Municipio",
@@ -84,5 +84,10 @@
   "buscar.tipo.Provincia": "Provincia",
   "cortinilla.activar": "Comparar con la cortinilla: esta capa se verá solo a la izquierda de la línea",
   "cortinilla.quitar": "Quitar la cortinilla",
-  "cortinilla.arrastrar": "Arrastra para comparar (o usa las flechas del teclado)"
+  "cortinilla.arrastrar": "Arrastra para comparar (o usa las flechas del teclado)",
+  "buscar.grupo.direcciones": "Direcciones y poblaciones (CartoCiudad)",
+  "buscar.grupo.toponimos": "Picos, ríos, parajes… (Nomenclátor IGN)",
+  "buscar.buscando": "Buscando…",
+  "lateral.ocultar": "Ocultar el panel (ver solo el mapa)",
+  "lateral.mostrar": "Mostrar el panel"
 }

@@ -67,7 +67,7 @@
   "info.vacio": "No data at this point.",
   "info.error": "The service did not answer the query.",
   "info.enlace": "Open link ↗",
-  "buscar.placeholder": "Search a place, street or place name in Spain…",
+  "buscar.placeholder": "Search a place, street, peak, river or locality in Spain…",
   "buscar.sinResultados": "No results",
   "buscar.error": "Search is not responding",
   "buscar.tipo.municipio": "Municipality",
@@ -84,5 +84,10 @@
   "buscar.tipo.Provincia": "Province",
   "cortinilla.activar": "Compare with the swipe: this layer is shown only to the left of the line",
   "cortinilla.quitar": "Remove the swipe",
-  "cortinilla.arrastrar": "Drag to compare (or use the arrow keys)"
+  "cortinilla.arrastrar": "Drag to compare (or use the arrow keys)",
+  "buscar.grupo.direcciones": "Addresses and towns (CartoCiudad)",
+  "buscar.grupo.toponimos": "Peaks, rivers, places… (IGN Gazetteer)",
+  "buscar.buscando": "Searching…",
+  "lateral.ocultar": "Hide the panel (map only)",
+  "lateral.mostrar": "Show the panel"
 }

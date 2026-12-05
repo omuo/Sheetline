@@ -68,7 +68,7 @@ export function crearPanelCatalogo(contenedor) {
   }
 
   function pintar(_estado, cambio = {}) {
-    if (cambio.soloOpacidad) return;
+    if (cambio.soloOpacidad || cambio.soloCortinilla) return;
     sumUrl.textContent = t('url.titulo');
     inputUrl.placeholder = 'https://…/wms';
     botonUrl.textContent = t('url.leer');

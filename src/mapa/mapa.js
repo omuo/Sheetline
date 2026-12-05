@@ -3,6 +3,7 @@ import View from 'ol/View.js';
 import { fromLonLat, toLonLat } from 'ol/proj.js';
 import ScaleLine from 'ol/control/ScaleLine.js';
 import MousePosition from 'ol/control/MousePosition.js';
+import FullScreen from 'ol/control/FullScreen.js';
 import { formatoGeografico, aUtm } from './coordenadas.js';
 import { defaults as defaultControls } from 'ol/control/defaults.js';
 
@@ -22,6 +23,7 @@ export function crearMapa(target) {
     controls: defaultControls({ attributionOptions: { collapsible: true, collapsed: false } })
       .extend([
         new ScaleLine(),
+        new FullScreen({ tipLabel: '⛶' }),
         new MousePosition({
           projection: 'EPSG:4326',
           className: 'posicion-raton',

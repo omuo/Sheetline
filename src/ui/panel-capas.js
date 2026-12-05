@@ -19,7 +19,7 @@ export function crearPanelCapas(contenedor) {
 
   function pintar(_estado, cambio = {}) {
     // El deslizador ya muestra su valor: no repintar mientras se arrastra
-    if (cambio.soloOpacidad) return;
+    if (cambio.soloOpacidad || cambio.soloCortinilla) return;
     const { capas } = getEstado();
     ayuda.textContent = capas.length ? t('capas.ayuda') : t('capas.vacio');
 

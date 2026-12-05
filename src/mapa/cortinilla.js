@@ -4,16 +4,16 @@
  */
 import { getRenderPixel } from 'ol/render.js';
 import { t, alCambiarIdioma } from '../i18n/i18n.js';
+import { getEstado, setPosicionCortinilla } from '../estado/store.js';
 
 let mapa;
 let asa;
-let posicion = 0.5; // fracción del ancho del mapa
 let capaActual = null;
 
 function antesDeDibujar(evento) {
   const ctx = evento.context;
   const tamano = mapa.getSize();
-  const ancho = tamano[0] * posicion;
+  const ancho = tamano[0] * getEstado().cortinillaPos;
   // Esquinas del recorte en píxeles del lienzo (tiene en cuenta la densidad de pantalla)
   const sup = getRenderPixel(evento, [0, 0]);
   const supDer = getRenderPixel(evento, [ancho, 0]);
@@ -57,9 +57,7 @@ export function iniciarCortinilla(mapaOL, contenedor) {
 
   const mover = (clienteX) => {
     const r = contenedor.getBoundingClientRect();
-    posicion = Math.min(1, Math.max(0, (clienteX - r.left) / r.width));
-    colocarAsa();
-    mapa.render();
+    setPosicionCortinilla((clienteX - r.left) / r.width);
   };
 
   asa.addEventListener('pointerdown', (e) => {
@@ -76,23 +74,26 @@ export function iniciarCortinilla(mapaOL, contenedor) {
   });
   asa.addEventListener('keydown', (e) => {
     const paso = e.shiftKey ? 0.1 : 0.02;
-    if (e.key === 'ArrowLeft') posicion = Math.max(0, posicion - paso);
-    else if (e.key === 'ArrowRight') posicion = Math.min(1, posicion + paso);
+    const actual = getEstado().cortinillaPos;
+    if (e.key === 'ArrowLeft') setPosicionCortinilla(actual - paso);
+    else if (e.key === 'ArrowRight') setPosicionCortinilla(actual + paso);
     else return;
     e.preventDefault();
-    colocarAsa();
-    mapa.render();
   });
 }
 
 function colocarAsa() {
-  asa.style.left = `${posicion * 100}%`;
-  asa.setAttribute('aria-valuenow', String(Math.round(posicion * 100)));
+  const p = getEstado().cortinillaPos;
+  asa.style.left = `${p * 100}%`;
+  asa.setAttribute('aria-valuenow', String(Math.round(p * 100)));
 }
 
 /** Aplica la cortinilla a una capa de OpenLayers (o la quita con null). */
 export function aplicarCortinilla(capaOL) {
-  if (capaOL === capaActual) return;
+  if (capaOL === capaActual) {
+    if (capaActual) { colocarAsa(); mapa.render(); }
+    return;
+  }
   if (capaActual) {
     capaActual.un('prerender', antesDeDibujar);
     capaActual.un('postrender', despuesDeDibujar);

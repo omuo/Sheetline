@@ -32,6 +32,25 @@ function montarPestanas() {
   return mostrar;
 }
 
+const CLAVE_LATERAL = 'visor-gis.lateralOculto';
+
+/** Botón ☰: oculta o muestra el panel lateral para ver solo el mapa. */
+function montarAlternarLateral(mapa) {
+  const boton = $('#alternar-lateral');
+  const aplicar = (oculto) => {
+    document.body.classList.toggle('lateral-oculto', oculto);
+    boton.setAttribute('aria-expanded', String(!oculto));
+    boton.title = t(oculto ? 'lateral.mostrar' : 'lateral.ocultar');
+    mapa.updateSize();
+    try { localStorage.setItem(CLAVE_LATERAL, oculto ? '1' : ''); } catch { /* sin persistencia */ }
+  };
+  let inicial = false;
+  try { inicial = localStorage.getItem(CLAVE_LATERAL) === '1'; } catch { /* nada */ }
+  aplicar(inicial);
+  boton.addEventListener('click', () => aplicar(!document.body.classList.contains('lateral-oculto')));
+  alCambiarIdioma(() => aplicar(document.body.classList.contains('lateral-oculto')));
+}
+
 function traducirEstaticos() {
   document.documentElement.lang = getIdioma();
   document.title = t('app.titulo');
@@ -78,6 +97,7 @@ async function iniciar() {
 
   const mapa = crearMapa('mapa');
   crearPanelInfo(mapa, $('#mapa'));
+  montarAlternarLateral(mapa);
   crearBuscador($('#hueco-buscador'), mapa);
 
   try {

@@ -11,6 +11,8 @@ const estado = {
   capas: [],
   /** uid de la capa que se compara con la cortinilla (null = desactivada) */
   cortinilla: null,
+  /** posición de la línea de la cortinilla, en fracción del ancho del mapa */
+  cortinillaPos: 0.5,
 };
 
 /** cambio: información opcional sobre qué ha cambiado, p. ej. { soloOpacidad: true } */
@@ -71,7 +73,13 @@ export function alternarCortinilla(uid) {
   emitir();
 }
 
-export function reemplazarCapas(lista) {
+export function setPosicionCortinilla(p) {
+  estado.cortinillaPos = Math.min(1, Math.max(0, p));
+  emitir({ soloCortinilla: true });
+}
+
+/** Sustituye todas las capas; opcionalmente activa la cortinilla sobre la capa de índice `cortinilla.indice`. */
+export function reemplazarCapas(lista, cortinilla = null) {
   estado.cortinilla = null;
   estado.capas = lista.map((c) => ({
     uid: siguienteUid++,
@@ -80,6 +88,10 @@ export function reemplazarCapas(lista) {
     visible: c.visible ?? true,
     opacidad: c.opacidad ?? 1,
   }));
+  if (cortinilla && Number.isInteger(cortinilla.indice) && estado.capas[cortinilla.indice]) {
+    estado.cortinilla = estado.capas[cortinilla.indice].uid;
+    if (Number.isFinite(cortinilla.posicion)) estado.cortinillaPos = Math.min(1, Math.max(0, cortinilla.posicion));
+  }
   emitir();
 }
 
