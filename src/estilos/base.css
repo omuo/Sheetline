@@ -564,3 +564,5 @@ body.vista-doble .selector-modo { left: 100%; }
 .grupo-pais[open] > summary { border-bottom: 1px solid var(--borde); }
 .grupo-pais > .grupo, .grupo-pais > ul { margin: 0.2rem 0.4rem; }
 .grupo-pais .grupo summary { font-size: 0.85rem; }
+.grupo-region { margin-left: 0.5rem; }
+.grupo-region > summary { font-weight: 500; color: var(--texto); font-size: 0.82rem; }

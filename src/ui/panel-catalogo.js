@@ -103,9 +103,26 @@ export function crearPanelCatalogo(contenedor) {
           detPais.append(d);
           return d;
         })();
-        const ul = document.createElement('ul');
-        for (const { proveedor, servicio, capa } of items) ul.append(itemCapa(proveedor, servicio, capa));
-        contenedor.append(ul);
+        // Tercer nivel por región cuando una categoría mezcla muchas capas de varias regiones
+        const regiones = new Map();
+        for (const it of items) {
+          const r = it.servicio.region ? tx(it.servicio.region) : '';
+          if (!regiones.has(r)) regiones.set(r, []);
+          regiones.get(r).push(it);
+        }
+        if (regiones.size > 1 && items.length > UMBRAL_REGIONES) {
+          for (const [region, lista] of regiones) {
+            const d = desplegable(`${pais}:${cat}:${region}`, `${region || '—'} (${lista.length})`, 'grupo grupo-region', q);
+            const ul = document.createElement('ul');
+            for (const { proveedor, servicio, capa } of lista) ul.append(itemCapa(proveedor, servicio, capa));
+            d.append(ul);
+            contenedor.append(d);
+          }
+        } else {
+          const ul = document.createElement('ul');
+          for (const { proveedor, servicio, capa } of items) ul.append(itemCapa(proveedor, servicio, capa));
+          contenedor.append(ul);
+        }
       }
       grupos.append(detPais);
     }
@@ -159,6 +176,8 @@ export function crearPanelCatalogo(contenedor) {
   alCambiarIdioma(() => pintar());
   pintar();
 }
+
+const UMBRAL_REGIONES = 20;
 
 const ORDEN_PAISES = ['propios', 'ES', 'GLOBAL', 'PT', 'FR', 'CH', 'DE', 'NL'];
 function ordenPais(p) {

@@ -55,7 +55,11 @@
      },
      "categoria": "ortofoto"
     }
-   ]
+   ],
+   "region": {
+    "es": "Cataluña",
+    "en": "Catalonia"
+   }
   },
   {
    "id": "ieca-1956",
@@ -77,7 +81,11 @@
       "en": "Andalusia: orthophoto 1956-1957 (American B)"
      }
     }
-   ]
+   ],
+   "region": {
+    "es": "Andalucía",
+    "en": "Andalusia"
+   }
   },
   {
    "id": "idena-orto",
@@ -127,7 +135,11 @@
       "en": "Navarre: orthophoto 1982-1984"
      }
     }
-   ]
+   ],
+   "region": {
+    "es": "Navarra",
+    "en": "Navarre"
+   }
   },
   {
    "id": "geoeuskadi-orto",
@@ -170,7 +182,11 @@
       "en": "Basque Country: orthophoto 1984-1985"
      }
     }
-   ]
+   ],
+   "region": {
+    "es": "País Vasco",
+    "en": "Basque Country"
+   }
   },
   {
    "id": "ideib-1956",
@@ -192,7 +208,11 @@
       "en": "Balearic Islands: orthophoto 1956"
      }
     }
-   ]
+   ],
+   "region": {
+    "es": "Islas Baleares",
+    "en": "Balearic Islands"
+   }
   },
   {
    "id": "ideg-1956",
@@ -215,7 +235,11 @@
       "en": "Galicia: orthophoto 1956-1957 (American B)"
      }
     }
-   ]
+   ],
+   "region": {
+    "es": "Galicia",
+    "en": "Galicia"
+   }
   }
  ]
 }

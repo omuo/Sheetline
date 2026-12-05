@@ -46,7 +46,11 @@
      "formato": "image/png",
      "categoria": "tematico"
     }
-   ]
+   ],
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "ign-mapa-raster",
@@ -63,7 +67,11 @@
      },
      "formato": "image/jpeg"
     }
-   ]
+   ],
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "ign-pnoa-ma",
@@ -80,7 +88,11 @@
      },
      "formato": "image/jpeg"
     }
-   ]
+   ],
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "ign-primera-edicion",
@@ -118,7 +130,11 @@
     }
    ],
    "consulta": true,
-   "infoFormato": "text/plain"
+   "infoFormato": "text/plain",
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "ign-minutas",
@@ -136,7 +152,11 @@
      }
     }
    ],
-   "infoFormato": "text/plain"
+   "infoFormato": "text/plain",
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "ign-pnoa-historico",
@@ -329,7 +349,11 @@
      }
     }
    ],
-   "infoFormato": "text/plain"
+   "infoFormato": "text/plain",
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "idee-fototeca",
@@ -417,7 +441,11 @@
      }
     }
    ],
-   "infoFormato": "text/plain"
+   "infoFormato": "text/plain",
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "idee-mdt",
@@ -444,7 +472,11 @@
      "formato": "image/png",
      "estilo": "Elevaciones"
     }
-   ]
+   ],
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "idee-mdt-wms",
@@ -469,7 +501,11 @@
      }
     }
    ],
-   "infoFormato": "application/json"
+   "infoFormato": "application/json",
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "idee-lidar",
@@ -486,7 +522,11 @@
      },
      "formato": "image/png"
     }
-   ]
+   ],
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "ign-unidades",
@@ -511,7 +551,11 @@
      }
     }
    ],
-   "infoFormato": "application/json"
+   "infoFormato": "application/json",
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "idee-hidrografia",
@@ -536,7 +580,11 @@
      }
     }
    ],
-   "infoFormato": "application/json"
+   "infoFormato": "application/json",
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   },
   {
    "id": "idee-ocupacion-suelo",
@@ -563,7 +611,11 @@
      "formato": "image/png",
      "estilo": "LU.ExistingLandUse.Default"
     }
-   ]
+   ],
+   "region": {
+    "es": "Nacional (IGN)",
+    "en": "National (IGN)"
+   }
   }
  ]
 }
