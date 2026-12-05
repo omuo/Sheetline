@@ -1,0 +1,68 @@
+{
+ "id": "paises-bajos",
+ "nombre": {
+  "es": "Países Bajos · PDOK",
+  "en": "Netherlands · PDOK"
+ },
+ "pais": "NL",
+ "servicios": [
+  {
+   "id": "nl-brt",
+   "tipo": "XYZ",
+   "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/",
+   "categoria": "mapa-base",
+   "atribucion": "© Kadaster / PDOK",
+   "extension": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "capas": [
+    {
+     "id": "standaard",
+     "titulo": {
+      "es": "Países Bajos: mapa base (BRT)",
+      "en": "Netherlands: base map (BRT)"
+     },
+     "url": "https://service.pdok.nl/brt/achtergrondkaart/wmts/v2_0/standaard/EPSG:3857/{z}/{x}/{y}.png",
+     "maxZoom": 19
+    }
+   ]
+  },
+  {
+   "id": "nl-luchtfoto",
+   "tipo": "XYZ",
+   "url": "https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/",
+   "categoria": "ortofoto",
+   "atribucion": "© Beeldmateriaal Nederland / PDOK",
+   "extension": [
+    3.2,
+    50.7,
+    7.3,
+    53.6
+   ],
+   "capas": [
+    {
+     "id": "Actueel_ortho25",
+     "titulo": {
+      "es": "Países Bajos: ortofoto actual",
+      "en": "Netherlands: current orthophoto"
+     },
+     "url": "https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/Actueel_ortho25/EPSG:3857/{z}/{x}/{y}.jpeg",
+     "maxZoom": 19
+    },
+    {
+     "id": "2016_ortho25",
+     "titulo": {
+      "es": "Países Bajos: ortofoto 2016",
+      "en": "Netherlands: orthophoto 2016"
+     },
+     "url": "https://service.pdok.nl/hwh/luchtfotorgb/wmts/v1_0/2016_ortho25/EPSG:3857/{z}/{x}/{y}.jpeg",
+     "maxZoom": 19,
+     "categoria": "historico"
+    }
+   ]
+  }
+ ]
+}

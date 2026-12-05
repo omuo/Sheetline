@@ -1,0 +1,130 @@
+{
+ "id": "portugal",
+ "nombre": {
+  "es": "Portugal · DGT",
+  "en": "Portugal · DGT"
+ },
+ "pais": "PT",
+ "servicios": [
+  {
+   "id": "pt-ortos2007",
+   "tipo": "WMS",
+   "url": "https://cartografia.dgterritorio.gov.pt/wms/ortos2007",
+   "categoria": "ortofoto",
+   "atribucion": "© Direção-Geral do Território (DGT)",
+   "extension": [
+    -9.6,
+    36.9,
+    -6.15,
+    42.2
+   ],
+   "minZoom": 14,
+   "capas": [
+    {
+     "id": "Ortos2007-RGB",
+     "titulo": {
+      "es": "Portugal: ortofoto 2007 (zoom cercano)",
+      "en": "Portugal: orthophoto 2007 (close zoom)"
+     },
+     "categoria": "historico"
+    }
+   ]
+  },
+  {
+   "id": "pt-ortos2010",
+   "tipo": "WMS",
+   "url": "https://cartografia.dgterritorio.gov.pt/wms/ortos2010",
+   "categoria": "ortofoto",
+   "atribucion": "© Direção-Geral do Território (DGT)",
+   "extension": [
+    -9.6,
+    36.9,
+    -6.15,
+    42.2
+   ],
+   "minZoom": 14,
+   "capas": [
+    {
+     "id": "Ortos2010-RGB",
+     "titulo": {
+      "es": "Portugal: ortofoto 2010 (zoom cercano)",
+      "en": "Portugal: orthophoto 2010 (close zoom)"
+     },
+     "categoria": "historico"
+    }
+   ]
+  },
+  {
+   "id": "pt-ortos2015",
+   "tipo": "WMS",
+   "url": "https://cartografia.dgterritorio.gov.pt/wms/ortos2015",
+   "categoria": "ortofoto",
+   "atribucion": "© Direção-Geral do Território (DGT)",
+   "extension": [
+    -9.6,
+    36.9,
+    -6.15,
+    42.2
+   ],
+   "minZoom": 14,
+   "capas": [
+    {
+     "id": "Ortos2015-RGB",
+     "titulo": {
+      "es": "Portugal: ortofoto 2015 (zoom cercano)",
+      "en": "Portugal: orthophoto 2015 (close zoom)"
+     },
+     "categoria": "historico"
+    }
+   ]
+  },
+  {
+   "id": "pt-ortos2018",
+   "tipo": "WMS",
+   "url": "https://cartografia.dgterritorio.gov.pt/wms/ortos2018",
+   "categoria": "ortofoto",
+   "atribucion": "© Direção-Geral do Território (DGT)",
+   "extension": [
+    -9.6,
+    36.9,
+    -6.15,
+    42.2
+   ],
+   "minZoom": 14,
+   "capas": [
+    {
+     "id": "Ortos2018-RGB",
+     "titulo": {
+      "es": "Portugal: ortofoto 2018 (zoom cercano)",
+      "en": "Portugal: orthophoto 2018 (close zoom)"
+     },
+     "categoria": "historico"
+    }
+   ]
+  },
+  {
+   "id": "pt-ortos2021",
+   "tipo": "WMS",
+   "url": "https://cartografia.dgterritorio.gov.pt/wms/ortos2021",
+   "categoria": "ortofoto",
+   "atribucion": "© Direção-Geral do Território (DGT)",
+   "extension": [
+    -9.6,
+    36.9,
+    -6.15,
+    42.2
+   ],
+   "minZoom": 14,
+   "capas": [
+    {
+     "id": "Ortos2021-RGB",
+     "titulo": {
+      "es": "Portugal: ortofoto 2021 (zoom cercano)",
+      "en": "Portugal: orthophoto 2021 (close zoom)"
+     },
+     "categoria": "ortofoto"
+    }
+   ]
+  }
+ ]
+}

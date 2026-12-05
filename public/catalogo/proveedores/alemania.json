@@ -1,0 +1,73 @@
+{
+ "id": "alemania",
+ "nombre": {
+  "es": "Alemania · BKG y Geobasis NRW",
+  "en": "Germany · BKG and Geobasis NRW"
+ },
+ "pais": "DE",
+ "servicios": [
+  {
+   "id": "de-topplus",
+   "tipo": "XYZ",
+   "url": "https://sgx.geodatenzentrum.de/wmts_topplus_open/",
+   "categoria": "mapa-base",
+   "atribucion": "© Bundesamt für Kartographie und Geodäsie (BKG) · TopPlusOpen",
+   "capas": [
+    {
+     "id": "web",
+     "titulo": {
+      "es": "Alemania/Europa: TopPlusOpen",
+      "en": "Germany/Europe: TopPlusOpen"
+     },
+     "url": "https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web/default/WEBMERCATOR/{z}/{y}/{x}.png",
+     "maxZoom": 18
+    },
+    {
+     "id": "web_grau",
+     "titulo": {
+      "es": "Alemania/Europa: TopPlusOpen gris",
+      "en": "Germany/Europe: TopPlusOpen grey"
+     },
+     "url": "https://sgx.geodatenzentrum.de/wmts_topplus_open/tile/1.0.0/web_grau/default/WEBMERCATOR/{z}/{y}/{x}.png",
+     "maxZoom": 18
+    }
+   ]
+  },
+  {
+   "id": "de-nrw-hist",
+   "tipo": "WMS",
+   "url": "https://www.wms.nrw.de/geobasis/wms_nw_hist_dop",
+   "categoria": "historico",
+   "atribucion": "© Geobasis NRW",
+   "extension": [
+    5.8,
+    50.3,
+    9.5,
+    52.6
+   ],
+   "capas": [
+    {
+     "id": "nw_hist_dop_1956",
+     "titulo": {
+      "es": "Renania del Norte-Westfalia: ortofoto 1956",
+      "en": "North Rhine-Westphalia: orthophoto 1956"
+     }
+    },
+    {
+     "id": "nw_hist_dop_1970",
+     "titulo": {
+      "es": "Renania del Norte-Westfalia: ortofoto 1970",
+      "en": "North Rhine-Westphalia: orthophoto 1970"
+     }
+    },
+    {
+     "id": "nw_hist_dop_1990",
+     "titulo": {
+      "es": "Renania del Norte-Westfalia: ortofoto 1990",
+      "en": "North Rhine-Westphalia: orthophoto 1990"
+     }
+    }
+   ]
+  }
+ ]
+}

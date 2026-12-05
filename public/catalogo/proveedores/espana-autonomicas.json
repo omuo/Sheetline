@@ -1,0 +1,221 @@
+{
+ "id": "espana-autonomicas",
+ "nombre": {
+  "es": "IDE autonómicas de España",
+  "en": "Spanish regional SDIs"
+ },
+ "pais": "ES",
+ "servicios": [
+  {
+   "id": "icgc-orto",
+   "tipo": "WMS",
+   "url": "https://geoserveis.icgc.cat/servei/catalunya/orto-territorial/wms",
+   "categoria": "historico",
+   "atribucion": "© Institut Cartogràfic i Geològic de Catalunya (ICGC) · CC BY 4.0",
+   "extension": [
+    0.15,
+    40.5,
+    3.35,
+    42.9
+   ],
+   "capas": [
+    {
+     "id": "ortofoto_blanc_i_negre_1945-1946",
+     "titulo": {
+      "es": "Cataluña: ortofoto 1945-1946 (Americano A)",
+      "en": "Catalonia: orthophoto 1945-1946 (American A)"
+     }
+    },
+    {
+     "id": "ortofoto_blanc_i_negre_1956-1957",
+     "titulo": {
+      "es": "Cataluña: ortofoto 1956-1957 (Americano B)",
+      "en": "Catalonia: orthophoto 1956-1957 (American B)"
+     }
+    },
+    {
+     "id": "ortofoto_blanc_i_negre_1970-1977",
+     "titulo": {
+      "es": "Cataluña: ortofoto 1970-1977",
+      "en": "Catalonia: orthophoto 1970-1977"
+     }
+    },
+    {
+     "id": "ortofoto_blanc_i_negre_1983-1989",
+     "titulo": {
+      "es": "Cataluña: ortofoto 1983-1989",
+      "en": "Catalonia: orthophoto 1983-1989"
+     }
+    },
+    {
+     "id": "ortofoto_color_vigent",
+     "titulo": {
+      "es": "Cataluña: ortofoto actual (ICGC)",
+      "en": "Catalonia: current orthophoto (ICGC)"
+     },
+     "categoria": "ortofoto"
+    }
+   ]
+  },
+  {
+   "id": "ieca-1956",
+   "tipo": "WMS",
+   "url": "https://www.ideandalucia.es/wms/ortofoto_1956-1957",
+   "categoria": "historico",
+   "atribucion": "© Instituto de Estadística y Cartografía de Andalucía (IECA)",
+   "extension": [
+    -7.55,
+    35.9,
+    -1.6,
+    38.75
+   ],
+   "capas": [
+    {
+     "id": "ortofotografia_1956-1957_pancromatico",
+     "titulo": {
+      "es": "Andalucía: ortofoto 1956-1957 (Americano B)",
+      "en": "Andalusia: orthophoto 1956-1957 (American B)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "idena-orto",
+   "tipo": "WMS",
+   "url": "https://idena.navarra.es/ogc/wms",
+   "categoria": "historico",
+   "atribucion": "© Gobierno de Navarra (IDENA) · CC BY 4.0",
+   "extension": [
+    -2.5,
+    41.9,
+    -0.7,
+    43.32
+   ],
+   "capas": [
+    {
+     "id": "ortofoto_2500_1929",
+     "titulo": {
+      "es": "Navarra: pseudo-ortofoto 1927-1934",
+      "en": "Navarre: pseudo-orthophoto 1927-1934"
+     }
+    },
+    {
+     "id": "ortofoto_10000_1945",
+     "titulo": {
+      "es": "Navarra: pseudo-ortofoto 1945-1946",
+      "en": "Navarre: pseudo-orthophoto 1945-1946"
+     }
+    },
+    {
+     "id": "ortofoto_10000_1957",
+     "titulo": {
+      "es": "Navarra: ortofoto 1956-1957",
+      "en": "Navarre: orthophoto 1956-1957"
+     }
+    },
+    {
+     "id": "ortofoto_5000_1966",
+     "titulo": {
+      "es": "Navarra: ortofoto 1966-1971",
+      "en": "Navarre: orthophoto 1966-1971"
+     }
+    },
+    {
+     "id": "ortofoto_5000_1982_1984",
+     "titulo": {
+      "es": "Navarra: ortofoto 1982-1984",
+      "en": "Navarre: orthophoto 1982-1984"
+     }
+    }
+   ]
+  },
+  {
+   "id": "geoeuskadi-orto",
+   "tipo": "WMS",
+   "url": "https://www.geo.euskadi.eus/WMS_ORTOARGAZKIAK",
+   "categoria": "historico",
+   "atribucion": "© Gobierno Vasco · geoEuskadi",
+   "extension": [
+    -3.46,
+    42.47,
+    -1.72,
+    43.46
+   ],
+   "capas": [
+    {
+     "id": "ORTO_1945_46_AMERICANO",
+     "titulo": {
+      "es": "País Vasco: ortofoto 1945-1946 (Americano A)",
+      "en": "Basque Country: orthophoto 1945-1946 (American A)"
+     }
+    },
+    {
+     "id": "ORTO_1956_57_AMERICANO",
+     "titulo": {
+      "es": "País Vasco: ortofoto 1956-1957 (Americano B)",
+      "en": "Basque Country: orthophoto 1956-1957 (American B)"
+     }
+    },
+    {
+     "id": "ORTO_INTERMINISTERIAL_1977_78",
+     "titulo": {
+      "es": "País Vasco: ortofoto 1977-1978 (Interministerial)",
+      "en": "Basque Country: orthophoto 1977-1978 (Interministerial)"
+     }
+    },
+    {
+     "id": "ORTO_1984_85",
+     "titulo": {
+      "es": "País Vasco: ortofoto 1984-1985",
+      "en": "Basque Country: orthophoto 1984-1985"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ideib-1956",
+   "tipo": "WMS",
+   "url": "https://ideib.caib.es/geoserveis/services/imatges/GOIB_Ortofoto_1956_IB/MapServer/WMSServer",
+   "categoria": "historico",
+   "atribucion": "© Govern de les Illes Balears (IDEIB)",
+   "extension": [
+    1.15,
+    38.6,
+    4.35,
+    40.1
+   ],
+   "capas": [
+    {
+     "id": "0",
+     "titulo": {
+      "es": "Baleares: ortofoto 1956",
+      "en": "Balearic Islands: orthophoto 1956"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ideg-1956",
+   "tipo": "WMS",
+   "url": "https://ideg.xunta.gal/servizos/services/Raster/orto_1956_1957/MapServer/WMSServer",
+   "categoria": "historico",
+   "atribucion": "© Xunta de Galicia (IET)",
+   "extension": [
+    -9.35,
+    41.8,
+    -6.7,
+    43.8
+   ],
+   "proyeccion": "EPSG:102113",
+   "capas": [
+    {
+     "id": "1",
+     "titulo": {
+      "es": "Galicia: ortofoto 1956-1957 (Americano B)",
+      "en": "Galicia: orthophoto 1956-1957 (American B)"
+     }
+    }
+   ]
+  }
+ ]
+}
