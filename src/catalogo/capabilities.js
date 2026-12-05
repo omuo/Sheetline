@@ -107,6 +107,8 @@ function interpretarWms(texto, url) {
   recorrer(caps.Capability.Layer, []);
 
   const titulo = caps.Service?.Title || url.hostname;
+  const formatosInfo = caps.Capability?.Request?.GetFeatureInfo?.Format || [];
+  const infoFormato = ['application/json', 'text/plain', 'text/html'].find((f) => formatosInfo.includes(f));
   const getMap = caps.Capability?.Request?.GetMap?.DCPType?.[0]?.HTTP?.Get?.OnlineResource;
   return {
     id: idServicio(url),
@@ -118,7 +120,8 @@ function interpretarWms(texto, url) {
     categoria: 'propios',
     origen: 'url',
     urlOriginal: url.href,
-    consulta: true,
+    consulta: Boolean(infoFormato),
+    infoFormato,
     capas,
   };
 }

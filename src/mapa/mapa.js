@@ -2,6 +2,8 @@ import Map from 'ol/Map.js';
 import View from 'ol/View.js';
 import { fromLonLat, toLonLat } from 'ol/proj.js';
 import ScaleLine from 'ol/control/ScaleLine.js';
+import MousePosition from 'ol/control/MousePosition.js';
+import { formatoGeografico, aUtm } from './coordenadas.js';
 import { defaults as defaultControls } from 'ol/control/defaults.js';
 
 import { getDefinicionCapa } from '../catalogo/catalogo.js';
@@ -17,7 +19,18 @@ export function crearMapa(target) {
     target,
     layers: [],
     controls: defaultControls({ attributionOptions: { collapsible: true, collapsed: false } })
-      .extend([new ScaleLine()]),
+      .extend([
+        new ScaleLine(),
+        new MousePosition({
+          projection: 'EPSG:4326',
+          className: 'posicion-raton',
+          placeholder: '',
+          coordinateFormat: (c) => {
+            const u = aUtm(c);
+            return `${formatoGeografico(c)}  ·  UTM ${u.huso}${u.hemisferio} ${u.x} ${u.y}`;
+          },
+        }),
+      ]),
     view: new View({
       center: fromLonLat([-3.7, 40.3]),
       zoom: 6,
@@ -97,4 +110,9 @@ function redondear(n, d) {
 
 export function getMapa() {
   return mapa;
+}
+
+/** Capa de OpenLayers asociada a una capa activa del estado. */
+export function getCapaOL(uid) {
+  return capasOL.get(uid);
 }

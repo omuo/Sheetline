@@ -10,6 +10,8 @@ import { crearMapa, alMoverMapa } from './mapa/mapa.js';
 import { crearPanelCapas } from './ui/panel-capas.js';
 import { crearPanelCatalogo } from './ui/panel-catalogo.js';
 import { crearPanelColecciones } from './ui/panel-colecciones.js';
+import { crearPanelInfo } from './ui/panel-info.js';
+import { crearBuscador } from './ui/buscador.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -74,7 +76,9 @@ async function iniciar() {
   traducirEstaticos();
   alCambiarIdioma(traducirEstaticos);
 
-  crearMapa('mapa');
+  const mapa = crearMapa('mapa');
+  crearPanelInfo(mapa, $('#mapa'));
+  crearBuscador($('#hueco-buscador'), mapa);
 
   try {
     await cargarCatalogo();
