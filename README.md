@@ -1,14 +1,30 @@
-# Visor GIS
+<p align="center">
+  <img src="public/icono-512.png" width="112" alt="Visor GIS">
+</p>
 
-Visor web ligero para superponer servicios cartográficos **WMS y WMTS** del Instituto Geográfico Nacional (IGN) y de otros organismos, sin instalar nada y sin cuentas.
+<h1 align="center">Visor GIS</h1>
 
-🌐 **https://visor.amorenogomez.com**
+<p align="center">
+  Visor web ligero de cartografía oficial y vuelos históricos<br>
+  <em>Lightweight web viewer for official maps and historical aerial imagery</em>
+</p>
+
+<p align="center">
+  <a href="https://visor.amorenogomez.com"><strong>Abrir el visor · Open the viewer</strong></a>
+  &nbsp;|&nbsp; <a href="docs/manual-es.md">Manual de uso</a>
+  &nbsp;|&nbsp; <a href="docs/manual-en.md">User guide</a>
+</p>
+
+<p align="center"><img src="docs/img/vista-previa.png" alt="Visor GIS: cortinilla entre el vuelo de 1956 y la ortofoto actual" width="820"></p>
 
 *[English below](#english)*
 
 ---
 
 ## Para qué sirve
+
+> 📘 **Manual completo con capturas:** [docs/manual-es.md](docs/manual-es.md)
+
 
 Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vuelos históricos, el MTN, límites, relieve…) y quiere algo más rápido y sencillo. No edita ni analiza: solo visualiza, y lo hace bien con 12–15 capas a la vez.
 
@@ -147,6 +163,8 @@ Código bajo licencia [MIT](LICENSE). La cartografía pertenece a cada proveedor
 <a id="english"></a>
 
 ## English
+
+📘 **Full illustrated guide:** [docs/manual-en.md](docs/manual-en.md)
 
 **Visor GIS** is a lightweight web viewer for overlaying **WMS and WMTS** map services from Spain's National Geographic Institute (IGN) and other agencies. No installation, no accounts.
 

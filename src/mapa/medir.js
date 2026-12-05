@@ -12,6 +12,7 @@ import { unByKey } from 'ol/Observable.js';
 import { t, getIdioma, alCambiarIdioma } from '../i18n/i18n.js';
 
 let midiendo = false;
+let temporizadorFin = null;
 
 /** true mientras hay una herramienta de medición activa (el clic no consulta capas). */
 export function estaMidiendo() {
@@ -97,6 +98,8 @@ export function iniciarMedicion(mapa, contenedor) {
   function activar(tipo) {
     desactivar();
     tipoActivo = tipo;
+    // Anula la liberación pendiente de una medición anterior (si no, el clic consultaría capas)
+    clearTimeout(temporizadorFin);
     midiendo = true;
     barra.querySelectorAll('[data-tipo]').forEach((b) => b.classList.toggle('activo', b.dataset.tipo === tipo));
     contenedor.classList.add('modo-medir');
@@ -135,7 +138,8 @@ export function iniciarMedicion(mapa, contenedor) {
     }
     tipoActivo = null;
     // El clic que termina la medición no debe abrir la consulta: se libera un instante después
-    setTimeout(() => { midiendo = false; }, 300);
+    clearTimeout(temporizadorFin);
+    temporizadorFin = setTimeout(() => { midiendo = false; }, 300);
     barra.querySelectorAll('[data-tipo]').forEach((b) => b.classList.remove('activo'));
     contenedor.classList.remove('modo-medir');
   }
