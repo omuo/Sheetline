@@ -129,5 +129,8 @@
   "pais.CZ": "Chequia",
   "pais.CA": "Canadá",
   "pais.JP": "Japón",
-  "pais.AU": "Australia"
+  "pais.AU": "Australia",
+  "app.lema": "Cartografía oficial y vuelos históricos",
+  "cabecera.codigo": "Código fuente y documentación en GitHub",
+  "cabecera.version": "Versión del visor"
 }

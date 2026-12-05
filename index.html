@@ -9,14 +9,39 @@
   </head>
   <body>
     <header class="cabecera">
-      <button type="button" id="alternar-lateral" class="boton-cabecera" aria-controls="lateral" aria-expanded="true">☰</button>
-      <h1 id="titulo">Visor GIS</h1>
-      <span class="version">v1.9</span>
+      <button type="button" id="alternar-lateral" class="boton-icono" aria-controls="lateral" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      </button>
+      <a class="marca" href="./" aria-label="Visor GIS">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+          <rect class="logo-hoja" x="4" y="4" width="24" height="24" rx="1.5"/>
+          <path class="logo-marcas" d="M4 10h2M4 16h2M4 22h2M26 10h2M26 16h2M26 22h2M10 4v2M16 4v2M22 4v2M10 26v2M16 26v2M22 26v2"/>
+          <path class="logo-curva" d="M8.5 20.5c2.5-1 3.5-4.5 6.5-5s4.5 2.5 8.5 1"/>
+          <path class="logo-curva logo-curva-2" d="M8.5 15c2-1.5 3.5-5 7-5.5s5 1 7.5-.5"/>
+        </svg>
+        <span class="marca-texto">
+          <span id="titulo" class="marca-nombre">Visor GIS</span>
+          <span class="marca-lema" data-i18n="app.lema">Cartografía oficial y vuelos históricos</span>
+        </span>
+      </a>
       <div id="hueco-buscador"></div>
-      <button type="button" id="abrir-linea" class="boton-cabecera boton-texto">🕒 <span data-i18n="lt.boton">Línea de tiempo</span></button>
-      <button type="button" id="exportar-png" class="boton-cabecera boton-texto">📷 <span data-i18n="png.boton">Imagen</span></button>
-      <a class="enlace-github" href="https://github.com/omuo/visor-gis" target="_blank" rel="noopener" title="GitHub">GitHub</a>
-      <select id="selector-idioma" aria-label="Idioma / Language"></select>
+      <nav class="acciones-cabecera">
+        <button type="button" id="abrir-linea" class="boton-cabecera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>
+          <span data-i18n="lt.boton">Línea de tiempo</span>
+        </button>
+        <button type="button" id="exportar-png" class="boton-cabecera">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="m3 15 5-5 4 4 3-3 6 6"/><path d="M12 20.5v-4m-2 2 2 2 2-2"/></svg>
+          <span data-i18n="png.boton">Imagen</span>
+        </button>
+      </nav>
+      <div class="utilidades-cabecera">
+        <a class="boton-icono" id="enlace-codigo" href="https://github.com/omuo/visor-gis" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg>
+        </a>
+        <div class="idiomas" role="group" aria-label="Idioma / Language"></div>
+        <span class="version" title="Versión">v2.0</span>
+      </div>
     </header>
     <main class="contenido">
       <aside class="lateral" id="lateral">

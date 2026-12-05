@@ -26,7 +26,12 @@ export function crearBuscador(contenedor, mapa) {
   lista.className = 'sugerencias';
   lista.setAttribute('role', 'listbox');
   lista.hidden = true;
-  caja.append(input, lista);
+  const lupa = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  lupa.setAttribute('viewBox', '0 0 24 24');
+  lupa.setAttribute('class', 'lupa');
+  lupa.setAttribute('aria-hidden', 'true');
+  lupa.innerHTML = '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>';
+  caja.append(lupa, input, lista);
   contenedor.append(caja);
 
   // Resultados por fuente: null = pendiente, [] = sin resultados, 'error'

@@ -129,5 +129,8 @@
   "pais.CZ": "Czechia",
   "pais.CA": "Canada",
   "pais.JP": "Japan",
-  "pais.AU": "Australia"
+  "pais.AU": "Australia",
+  "app.lema": "Official maps and historical aerial imagery",
+  "cabecera.codigo": "Source code and documentation on GitHub",
+  "cabecera.version": "Viewer version"
 }

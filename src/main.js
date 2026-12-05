@@ -1,4 +1,7 @@
 import 'ol/ol.css';
+import '@fontsource/barlow-semi-condensed/400.css';
+import '@fontsource/barlow-semi-condensed/500.css';
+import '@fontsource/barlow-semi-condensed/600.css';
 import './estilos/base.css';
 
 import { t, idiomas, getIdioma, setIdioma, alCambiarIdioma } from './i18n/i18n.js';
@@ -19,10 +22,20 @@ import { iniciarMedicion } from './mapa/medir.js';
 const $ = (sel) => document.querySelector(sel);
 
 function montarCabecera() {
-  const sel = $('#selector-idioma');
-  sel.innerHTML = idiomas.map((i) => `<option value="${i}">${i.toUpperCase()}</option>`).join('');
-  sel.value = getIdioma();
-  sel.addEventListener('change', () => setIdioma(sel.value));
+  // Selector de idioma como dos botones (ES / EN)
+  const caja = $('.idiomas');
+  caja.innerHTML = idiomas.map((i) => `<button type="button" data-idioma="${i}">${i.toUpperCase()}</button>`).join('');
+  const marcar = () => caja.querySelectorAll('button').forEach((b) => {
+    const activo = b.dataset.idioma === getIdioma();
+    b.classList.toggle('activo', activo);
+    b.setAttribute('aria-pressed', String(activo));
+  });
+  caja.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-idioma]');
+    if (b) setIdioma(b.dataset.idioma);
+  });
+  marcar();
+  alCambiarIdioma(marcar);
 }
 
 function montarPestanas() {
@@ -89,7 +102,9 @@ function traducirEstaticos() {
   document.title = t('app.titulo');
   $('#titulo').textContent = t('app.titulo');
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
-  $('#selector-idioma').title = t('idioma');
+  $('#enlace-codigo').title = t('cabecera.codigo');
+  $('#enlace-codigo').setAttribute('aria-label', t('cabecera.codigo'));
+  $('.version').title = t('cabecera.version');
 }
 
 /**
