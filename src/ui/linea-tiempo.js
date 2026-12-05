@@ -1,6 +1,7 @@
 import { t, tx, alCambiarIdioma } from '../i18n/i18n.js';
 import { getEstado, suscribir, anadirCapa, actualizarCapa } from '../estado/store.js';
-import { getServicio } from '../catalogo/catalogo.js';
+import { getServicio, getDefinicionCapa } from '../catalogo/catalogo.js';
+import { toLonLat } from 'ol/proj.js';
 
 /**
  * Línea de tiempo: una barra con un deslizador de fechas que cambia, sobre una
@@ -71,6 +72,25 @@ export async function crearLineaTiempo(contenedorMapa, botonAbrir, mapa) {
   let cobertura = pasos.map(() => null); // null = sin comprobar
   let comprobacion = 0;
 
+  /**
+   * Capa que se usa para una fecha en la zona que se está viendo: el vuelo autonómico
+   * si el centro de la vista cae dentro de su cobertura (suele ser de más calidad),
+   * y si no, el nacional. Las fechas solo regionales no tienen fuente fuera de su región.
+   */
+  function fuentePara(paso) {
+    const [lon, lat] = toLonLat(mapa.getView().getCenter());
+    for (const r of paso.regionales || []) {
+      const ext = getServicio(r.servicio)?.extension;
+      if (ext && lon >= ext[0] && lon <= ext[2] && lat >= ext[1] && lat <= ext[3]) return { ...r, regional: true };
+    }
+    return paso.servicio ? { servicio: paso.servicio, capa: paso.capa, regional: false } : null;
+  }
+
+  function coincide(paso, c) {
+    return (paso.servicio === c.servicio && paso.capa === c.capa)
+      || (paso.regionales || []).some((r) => r.servicio === c.servicio && r.capa === c.capa);
+  }
+
   function capaLinea() {
     return getEstado().capas.find((c) => c.linea);
   }
@@ -78,7 +98,9 @@ export async function crearLineaTiempo(contenedorMapa, botonAbrir, mapa) {
   function indiceActual() {
     const c = capaLinea();
     if (!c) return ultimo;
-    const i = pasos.findIndex((p) => p.servicio === c.servicio && p.capa === c.capa);
+    // Si varias fechas comparten capa, se respeta la última elegida
+    if (coincide(pasos[ultimo], c)) return ultimo;
+    const i = pasos.findIndex((p) => coincide(p, c));
     if (i >= 0) ultimo = i;
     return ultimo;
   }
@@ -86,14 +108,16 @@ export async function crearLineaTiempo(contenedorMapa, botonAbrir, mapa) {
   function irA(i) {
     const indice = Math.max(0, Math.min(pasos.length - 1, i));
     ultimo = indice;
-    const paso = pasos[indice];
+    const fuente = fuentePara(pasos[indice]);
     const c = capaLinea();
-    if (c) {
-      if (c.servicio !== paso.servicio || c.capa !== paso.capa) {
-        actualizarCapa(c.uid, { servicio: paso.servicio, capa: paso.capa, visible: true });
+    if (fuente) {
+      if (c) {
+        if (c.servicio !== fuente.servicio || c.capa !== fuente.capa) {
+          actualizarCapa(c.uid, { servicio: fuente.servicio, capa: fuente.capa, visible: true });
+        }
+      } else {
+        anadirCapa(fuente.servicio, fuente.capa, { linea: true });
       }
-    } else {
-      anadirCapa(paso.servicio, paso.capa, { linea: true });
     }
     pintar();
   }
@@ -103,7 +127,10 @@ export async function crearLineaTiempo(contenedorMapa, botonAbrir, mapa) {
     rango.value = String(i);
     const paso = pasos[i];
     $('.lt-fecha').textContent = paso.etiqueta === 'Actual' ? t('lt.hoy') : paso.etiqueta;
-    $('.lt-titulo').textContent = cobertura[i] === false ? `${tx(paso.titulo)} · ${t('lt.sinCobertura')}` : tx(paso.titulo);
+    const fuente = fuentePara(paso);
+    const def = fuente && getDefinicionCapa(fuente.servicio, fuente.capa);
+    const titulo = fuente?.regional && def ? tx(def.capa.titulo) : tx(paso.titulo);
+    $('.lt-titulo').textContent = cobertura[i] === false || !fuente ? `${titulo} · ${t('lt.sinCobertura')}` : titulo;
     barra.classList.toggle('sin-cobertura', cobertura[i] === false);
     marcas.querySelectorAll('[data-clave="lt.hoy"]').forEach((m) => { m.textContent = t('lt.hoy'); });
     rango.setAttribute('aria-valuetext', `${paso.etiqueta} · ${tx(paso.titulo)}`);
@@ -138,12 +165,13 @@ export async function crearLineaTiempo(contenedorMapa, botonAbrir, mapa) {
     cobertura = pasos.map(() => null);
     pintarCobertura();
     await Promise.all(pasos.map(async (paso, i) => {
-      const servicio = getServicio(paso.servicio);
-      let hay = true;
+      const fuente = fuentePara(paso);
+      const servicio = fuente && getServicio(fuente.servicio);
+      let hay = Boolean(fuente);
       if (servicio?.tipo === 'WMS') {
         const params = new URLSearchParams({
-          service: 'WMS', version: '1.3.0', request: 'GetMap', layers: paso.capa, styles: '',
-          crs: 'EPSG:3857', bbox: [x - r, y - r, x + r, y + r].join(','), width: '8', height: '8',
+          service: 'WMS', version: '1.3.0', request: 'GetMap', layers: fuente.capa, styles: '',
+          crs: servicio.proyeccion ?? 'EPSG:3857', bbox: [x - r, y - r, x + r, y + r].join(','), width: '8', height: '8',
           format: 'image/png', transparent: 'true',
         });
         hay = await tieneImagen(`${servicio.url}?${params}`);
@@ -166,7 +194,12 @@ export async function crearLineaTiempo(contenedorMapa, botonAbrir, mapa) {
   mapa.on('moveend', () => {
     if (barra.hidden) return;
     clearTimeout(temporizadorCobertura);
-    temporizadorCobertura = setTimeout(comprobarCobertura, 400);
+    temporizadorCobertura = setTimeout(() => {
+      const c = capaLinea();
+      const f = fuentePara(pasos[indiceActual()]);
+      if (c && f && (c.servicio !== f.servicio || c.capa !== f.capa)) irA(indiceActual());
+      comprobarCobertura();
+    }, 400);
   });
 
   function parar() {

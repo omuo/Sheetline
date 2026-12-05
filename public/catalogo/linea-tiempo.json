@@ -2,6 +2,19 @@
  "version": 1,
  "pasos": [
   {
+   "etiqueta": "1927-1934",
+   "titulo": {
+    "es": "Pseudo-ortofoto de Navarra",
+    "en": "Navarre pseudo-orthophoto"
+   },
+   "regionales": [
+    {
+     "servicio": "idena-orto",
+     "capa": "ortofoto_2500_1929"
+    }
+   ]
+  },
+  {
    "etiqueta": "1929-1930",
    "servicio": "idee-fototeca",
    "capa": "ruizDeAlda_1929_30",
@@ -35,7 +48,21 @@
    "titulo": {
     "es": "Americano Serie A",
     "en": "American Series A"
-   }
+   },
+   "regionales": [
+    {
+     "servicio": "icgc-orto",
+     "capa": "ortofoto_blanc_i_negre_1945-1946"
+    },
+    {
+     "servicio": "idena-orto",
+     "capa": "ortofoto_10000_1945"
+    },
+    {
+     "servicio": "geoeuskadi-orto",
+     "capa": "ORTO_1945_46_AMERICANO"
+    }
+   ]
   },
   {
    "etiqueta": "1950-1959",
@@ -53,7 +80,46 @@
    "titulo": {
     "es": "Americano Serie B (ortofoto)",
     "en": "American Series B (orthophoto)"
-   }
+   },
+   "regionales": [
+    {
+     "servicio": "icgc-orto",
+     "capa": "ortofoto_blanc_i_negre_1956-1957"
+    },
+    {
+     "servicio": "ieca-1956",
+     "capa": "ortofotografia_1956-1957_pancromatico"
+    },
+    {
+     "servicio": "idena-orto",
+     "capa": "ortofoto_10000_1957"
+    },
+    {
+     "servicio": "geoeuskadi-orto",
+     "capa": "ORTO_1956_57_AMERICANO"
+    },
+    {
+     "servicio": "ideib-1956",
+     "capa": "0"
+    },
+    {
+     "servicio": "ideg-1956",
+     "capa": "1"
+    }
+   ]
+  },
+  {
+   "etiqueta": "1966-1971",
+   "titulo": {
+    "es": "Ortofoto de Navarra",
+    "en": "Navarre orthophoto"
+   },
+   "regionales": [
+    {
+     "servicio": "idena-orto",
+     "capa": "ortofoto_5000_1966"
+    }
+   ]
   },
   {
    "etiqueta": "1967-1968",
@@ -65,13 +131,32 @@
    }
   },
   {
+   "etiqueta": "1970-1977",
+   "titulo": {
+    "es": "Ortofoto de Cataluña",
+    "en": "Catalonia orthophoto"
+   },
+   "regionales": [
+    {
+     "servicio": "icgc-orto",
+     "capa": "ortofoto_blanc_i_negre_1970-1977"
+    }
+   ]
+  },
+  {
    "etiqueta": "1973-1986",
    "servicio": "ign-pnoa-historico",
    "capa": "Interministerial_1973-1986",
    "titulo": {
     "es": "Interministerial (ortofoto)",
     "en": "Interministerial (orthophoto)"
-   }
+   },
+   "regionales": [
+    {
+     "servicio": "geoeuskadi-orto",
+     "capa": "ORTO_INTERMINISTERIAL_1977_78"
+    }
+   ]
   },
   {
    "etiqueta": "1981-1986",
@@ -80,7 +165,21 @@
    "titulo": {
     "es": "Nacional (ortofoto)",
     "en": "National (orthophoto)"
-   }
+   },
+   "regionales": [
+    {
+     "servicio": "icgc-orto",
+     "capa": "ortofoto_blanc_i_negre_1983-1989"
+    },
+    {
+     "servicio": "idena-orto",
+     "capa": "ortofoto_5000_1982_1984"
+    },
+    {
+     "servicio": "geoeuskadi-orto",
+     "capa": "ORTO_1984_85"
+    }
+   ]
   },
   {
    "etiqueta": "1989-1991",

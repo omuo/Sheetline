@@ -303,7 +303,7 @@ body { display: flex; flex-direction: column; }
 .posicion-raton:empty { display: none; }
 .panel-info {
   position: absolute;
-  top: 3em;
+  top: 3.6em;
   right: 10px;
   z-index: 20;
   width: 340px;
@@ -519,12 +519,12 @@ body.vista-doble .selector-modo { left: 100%; }
 /* Medición */
 .herramientas-medir {
   position: absolute;
-  top: 4.6em;
+  top: calc(0.5em + 6rem);
   left: 0.5em;
   display: flex;
   flex-direction: column;
 }
-.herramientas-medir button { font-size: 0.95rem; }
+.herramientas-medir button { font-size: 1.2rem; }
 .herramientas-medir button.activo { background: #d84315; color: #fff; }
 #mapa.modo-medir { cursor: crosshair; }
 .etiqueta-medida {
@@ -539,3 +539,15 @@ body.vista-doble .selector-modo { left: 100%; }
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
 }
 .etiqueta-medida.en-curso { opacity: 0.85; }
+
+/* Botones de los controles del mapa más grandes y fáciles de pulsar */
+.ol-control button {
+  width: 2.45rem;
+  height: 2.45rem;
+  font-size: 1.55rem;
+  line-height: 1;
+  margin: 2px;
+  border-radius: 5px;
+}
+.ol-zoom { top: 0.5em; left: 0.5em; }
+.ol-attribution button { width: 1.6rem; height: 1.6rem; font-size: 1rem; }
