@@ -112,5 +112,14 @@
   "doble.sin": "Sin: {capa}",
   "medir.distancia": "Medir distancia (doble clic para terminar, Esc para cancelar)",
   "medir.area": "Medir área (doble clic para cerrar, Esc para cancelar)",
-  "medir.borrar": "Borrar las medidas"
+  "medir.borrar": "Borrar las medidas",
+  "pais.propios": "Mis servicios",
+  "pais.ES": "España",
+  "pais.GLOBAL": "Mundial (satélite)",
+  "pais.PT": "Portugal",
+  "pais.FR": "Francia",
+  "pais.CH": "Suiza",
+  "pais.DE": "Alemania",
+  "pais.NL": "Países Bajos",
+  "pais.US": "Estados Unidos"
 }

@@ -112,5 +112,14 @@
   "doble.sin": "Without: {capa}",
   "medir.distancia": "Measure distance (double-click to finish, Esc to cancel)",
   "medir.area": "Measure area (double-click to close, Esc to cancel)",
-  "medir.borrar": "Clear measurements"
+  "medir.borrar": "Clear measurements",
+  "pais.propios": "My services",
+  "pais.ES": "Spain",
+  "pais.GLOBAL": "Worldwide (satellite)",
+  "pais.PT": "Portugal",
+  "pais.FR": "France",
+  "pais.CH": "Switzerland",
+  "pais.DE": "Germany",
+  "pais.NL": "Netherlands",
+  "pais.US": "United States"
 }

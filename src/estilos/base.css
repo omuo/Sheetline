@@ -551,3 +551,16 @@ body.vista-doble .selector-modo { left: 100%; }
 }
 .ol-zoom { top: 0.5em; left: 0.5em; }
 .ol-attribution button { width: 1.6rem; height: 1.6rem; font-size: 1rem; }
+
+/* Catálogo por países */
+.grupo-pais { margin-bottom: 0.35rem; border: 1px solid var(--borde); border-radius: 6px; background: #fff; }
+.grupo-pais > summary {
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0.45rem 0.5rem;
+  color: var(--azul);
+  font-size: 0.95rem;
+}
+.grupo-pais[open] > summary { border-bottom: 1px solid var(--borde); }
+.grupo-pais > .grupo, .grupo-pais > ul { margin: 0.2rem 0.4rem; }
+.grupo-pais .grupo summary { font-size: 0.85rem; }

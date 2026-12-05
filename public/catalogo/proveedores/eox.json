@@ -4,7 +4,7 @@
   "es": "EOX · Sentinel-2 cloudless",
   "en": "EOX · Sentinel-2 cloudless"
  },
- "pais": "EU",
+ "pais": "GLOBAL",
  "servicios": [
   {
    "id": "eox-s2cloudless",

@@ -35,7 +35,7 @@ export function crearPanelCatalogo(contenedor) {
   const grupos = document.createElement('div');
   contenedor.append(bloqueUrl, filtro, grupos);
 
-  const abiertas = new Set(['mapa-base', 'ortofoto', 'historico']);
+  const abiertas = new Set(['pais:ES', 'ES:mapa-base', 'ES:ortofoto', 'ES:historico', 'pais:propios', 'propios:propios']);
   let mensajeUrl = null; // { clave, vars, tipo }
 
   formUrl.addEventListener('submit', async (e) => {
@@ -47,7 +47,7 @@ export function crearPanelCatalogo(contenedor) {
       const def = await leerServicio(inputUrl.value);
       const utilizables = def.capas.filter((c) => !c.noSoportada).length;
       if (!utilizables) throw new ErrorServicio('sin-capas');
-      abiertas.add('propios');
+      abiertas.add('pais:propios');
       filtro.value = '';
       mensajeUrl = { clave: 'url.ok', vars: { n: utilizables, servicio: tx(def.titulo), tipo: def.tipo }, tipo: 'ok' };
       inputUrl.value = '';
@@ -76,37 +76,53 @@ export function crearPanelCatalogo(contenedor) {
     pintarEstadoUrl();
 
     const q = normalizar(filtro.value);
-    const porCategoria = new Map();
+    // Primer nivel: país (o «Mis servicios» / «Mundial»); segundo nivel: tipo de capa
+    const porPais = new Map();
     for (const item of listarCapas()) {
       const titulo = tx(item.capa.titulo);
       if (q && !normalizar(`${titulo} ${item.capa.id} ${tx(item.proveedor.nombre)}`).includes(q)) continue;
-      if (!porCategoria.has(item.categoria)) porCategoria.set(item.categoria, []);
-      porCategoria.get(item.categoria).push(item);
+      const pais = item.proveedor.id === 'propios' ? 'propios' : (item.proveedor.pais || 'GLOBAL');
+      if (!porPais.has(pais)) porPais.set(pais, new Map());
+      const cats = porPais.get(pais);
+      if (!cats.has(item.categoria)) cats.set(item.categoria, []);
+      cats.get(item.categoria).push(item);
     }
 
     grupos.innerHTML = '';
-    const cats = [...porCategoria.keys()].sort(
-      (a, b) => ORDEN_CATEGORIAS.indexOf(a) - ORDEN_CATEGORIAS.indexOf(b),
-    );
-    for (const cat of cats) {
-      const det = document.createElement('details');
-      det.className = 'grupo';
-      det.open = Boolean(q) || abiertas.has(cat);
-      det.addEventListener('toggle', () => {
-        if (q) return;
-        if (det.open) abiertas.add(cat); else abiertas.delete(cat);
-      });
-
-      const items = porCategoria.get(cat);
-      const sum = document.createElement('summary');
-      sum.textContent = `${t(`categoria.${cat}`)} (${items.length})`;
-      det.append(sum);
-
-      const ul = document.createElement('ul');
-      for (const { proveedor, servicio, capa } of items) ul.append(itemCapa(proveedor, servicio, capa));
-      det.append(ul);
-      grupos.append(det);
+    const paises = [...porPais.keys()].sort((a, b) => ordenPais(a) - ordenPais(b));
+    for (const pais of paises) {
+      const cats = porPais.get(pais);
+      const total = [...cats.values()].reduce((n, l) => n + l.length, 0);
+      const detPais = desplegable(`pais:${pais}`, `${banderaPais(pais)} ${t(`pais.${pais}`)} (${total})`, 'grupo-pais', q);
+      const claves = [...cats.keys()].sort((a, b) => ORDEN_CATEGORIAS.indexOf(a) - ORDEN_CATEGORIAS.indexOf(b));
+      for (const cat of claves) {
+        const items = cats.get(cat);
+        // Si un país solo tiene una categoría, no hace falta el segundo nivel
+        const contenedor = claves.length === 1 ? detPais : (() => {
+          const d = desplegable(`${pais}:${cat}`, `${t(`categoria.${cat}`)} (${items.length})`, 'grupo', q);
+          detPais.append(d);
+          return d;
+        })();
+        const ul = document.createElement('ul');
+        for (const { proveedor, servicio, capa } of items) ul.append(itemCapa(proveedor, servicio, capa));
+        contenedor.append(ul);
+      }
+      grupos.append(detPais);
     }
+  }
+
+  function desplegable(clave, texto, clase, q) {
+    const det = document.createElement('details');
+    det.className = clase;
+    det.open = Boolean(q) || abiertas.has(clave);
+    det.addEventListener('toggle', () => {
+      if (q) return;
+      if (det.open) abiertas.add(clave); else abiertas.delete(clave);
+    });
+    const sum = document.createElement('summary');
+    sum.textContent = texto;
+    det.append(sum);
+    return det;
   }
 
   function itemCapa(proveedor, servicio, capa) {
@@ -118,7 +134,7 @@ export function crearPanelCatalogo(contenedor) {
       .filter(Boolean).join('\n');
     const etiqueta = document.createElement('span');
     etiqueta.className = 'etiqueta';
-    etiqueta.textContent = [proveedor.pais, servicio.tipo].filter(Boolean).join(' · ');
+    etiqueta.textContent = servicio.tipo;
     const btn = document.createElement('button');
     btn.type = 'button';
     if (capa.noSoportada) {
@@ -142,6 +158,20 @@ export function crearPanelCatalogo(contenedor) {
   alCambiarCatalogo(() => pintar());
   alCambiarIdioma(() => pintar());
   pintar();
+}
+
+const ORDEN_PAISES = ['propios', 'ES', 'GLOBAL', 'PT', 'FR', 'CH', 'DE', 'NL'];
+function ordenPais(p) {
+  const i = ORDEN_PAISES.indexOf(p);
+  return i < 0 ? 100 : i;
+}
+
+/** Bandera a partir del código ISO de dos letras (indicadores regionales Unicode). */
+function banderaPais(p) {
+  if (p === 'propios') return '⭐';
+  if (p === 'GLOBAL') return '🌍';
+  if (!/^[A-Z]{2}$/.test(p)) return '🏳️';
+  return String.fromCodePoint(...[...p].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65));
 }
 
 function normalizar(s) {
