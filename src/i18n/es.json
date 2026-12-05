@@ -104,5 +104,13 @@
   "png.generando": "Generando la imagen…",
   "png.ok": "Imagen descargada.",
   "png.error.cors": "No se puede exportar: alguna capa añadida por URL no permite copiar sus imágenes. Ocúltala y vuelve a intentarlo.",
-  "png.error.otro": "No se pudo generar la imagen."
+  "png.error.otro": "No se pudo generar la imagen.",
+  "comparar.modo": "Modo de comparación",
+  "comparar.cortinilla": "Cortinilla",
+  "comparar.doble": "Vista doble",
+  "doble.con": "Con: {capa}",
+  "doble.sin": "Sin: {capa}",
+  "medir.distancia": "Medir distancia (doble clic para terminar, Esc para cancelar)",
+  "medir.area": "Medir área (doble clic para cerrar, Esc para cancelar)",
+  "medir.borrar": "Borrar las medidas"
 }

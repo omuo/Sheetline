@@ -7,6 +7,7 @@ import { Style, Circle, Fill, Stroke } from 'ol/style.js';
 import { t, tx, alCambiarIdioma } from '../i18n/i18n.js';
 import { consultarPunto } from '../mapa/consulta.js';
 import { formatoGeografico, aUtm } from '../mapa/coordenadas.js';
+import { estaMidiendo } from '../mapa/medir.js';
 
 /** Panel flotante con la información del punto pulsado en el mapa. */
 export function crearPanelInfo(mapa, contenedorMapa) {
@@ -33,6 +34,7 @@ export function crearPanelInfo(mapa, contenedorMapa) {
   let consultaActual = 0;
 
   mapa.on('singleclick', async (e) => {
+    if (estaMidiendo()) return;
     const id = ++consultaActual;
     marcador.setGeometry(new Point(e.coordinate));
     ultimo = { cargando: true, lonlat: null };

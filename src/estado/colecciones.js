@@ -19,7 +19,7 @@ const oyentes = new Set();
 
 /** Foto del estado actual en formato portable. */
 export function capturar(nombre = '') {
-  const { capas, cortinilla, cortinillaPos } = getEstado();
+  const { capas, cortinilla, cortinillaPos, modoComparar } = getEstado();
   const propios = new Map();
   for (const c of capas) {
     const s = getServicio(c.servicio);
@@ -35,7 +35,11 @@ export function capturar(nombre = '') {
     capas: capas.map(({ servicio, capa, visible, opacidad }) => ({ servicio, capa, visible, opacidad })),
     serviciosPropios: [...propios.values()],
     ...(cortinilla ? {
-      cortinilla: { indice: capas.findIndex((c) => c.uid === cortinilla), posicion: Math.round(cortinillaPos * 1000) / 1000 },
+      cortinilla: {
+        indice: capas.findIndex((c) => c.uid === cortinilla),
+        posicion: Math.round(cortinillaPos * 1000) / 1000,
+        ...(modoComparar === 'doble' ? { modo: 'doble' } : {}),
+      },
     } : {}),
   };
 }
@@ -71,7 +75,7 @@ export function validar(datos) {
     capas,
     serviciosPropios: servicios.map((s) => ({ id: s.id, tipo: s.tipo, url: s.url })),
     cortinilla: datos.cortinilla && Number.isInteger(datos.cortinilla.indice)
-      ? { indice: datos.cortinilla.indice, posicion: Number(datos.cortinilla.posicion) }
+      ? { indice: datos.cortinilla.indice, posicion: Number(datos.cortinilla.posicion), modo: datos.cortinilla.modo === 'doble' ? 'doble' : undefined }
       : null,
   };
 }
@@ -100,7 +104,7 @@ export async function aplicar(datos) {
   const validas = [];
   col.capas.forEach((c, i) => {
     if (!getDefinicionCapa(c.servicio, c.capa)) return;
-    if (col.cortinilla?.indice === i) cortinilla = { indice: validas.length, posicion: col.cortinilla.posicion };
+    if (col.cortinilla?.indice === i) cortinilla = { ...col.cortinilla, indice: validas.length };
     validas.push(c);
   });
   reemplazarCapas(validas, cortinilla);

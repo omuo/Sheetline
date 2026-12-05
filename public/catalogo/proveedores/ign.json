@@ -116,7 +116,9 @@
      "formato": "image/jpeg",
      "maxZoom": 19
     }
-   ]
+   ],
+   "consulta": true,
+   "infoFormato": "text/plain"
   },
   {
    "id": "ign-minutas",

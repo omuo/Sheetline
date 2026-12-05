@@ -13,6 +13,8 @@ const estado = {
   cortinilla: null,
   /** posición de la línea de la cortinilla, en fracción del ancho del mapa */
   cortinillaPos: 0.5,
+  /** 'cortinilla' (línea deslizante) o 'doble' (dos mapas sincronizados) */
+  modoComparar: 'cortinilla',
 };
 
 /** cambio: información opcional sobre qué ha cambiado, p. ej. { soloOpacidad: true } */
@@ -74,6 +76,11 @@ export function alternarCortinilla(uid) {
   emitir();
 }
 
+export function setModoComparar(modo) {
+  estado.modoComparar = modo === 'doble' ? 'doble' : 'cortinilla';
+  emitir();
+}
+
 export function setPosicionCortinilla(p) {
   estado.cortinillaPos = Math.min(1, Math.max(0, p));
   emitir({ soloCortinilla: true });
@@ -92,6 +99,7 @@ export function reemplazarCapas(lista, cortinilla = null) {
   if (cortinilla && Number.isInteger(cortinilla.indice) && estado.capas[cortinilla.indice]) {
     estado.cortinilla = estado.capas[cortinilla.indice].uid;
     if (Number.isFinite(cortinilla.posicion)) estado.cortinillaPos = Math.min(1, Math.max(0, cortinilla.posicion));
+    estado.modoComparar = cortinilla.modo === 'doble' ? 'doble' : 'cortinilla';
   }
   emitir();
 }

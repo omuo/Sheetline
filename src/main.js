@@ -14,6 +14,7 @@ import { crearPanelInfo } from './ui/panel-info.js';
 import { crearBuscador } from './ui/buscador.js';
 import { crearLineaTiempo } from './ui/linea-tiempo.js';
 import { exportarPNG } from './mapa/exportar.js';
+import { iniciarMedicion } from './mapa/medir.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -129,6 +130,7 @@ async function iniciar() {
 
   const mapa = crearMapa('mapa');
   crearPanelInfo(mapa, $('#mapa'));
+  iniciarMedicion(mapa, $('#mapa'));
   montarAlternarLateral(mapa);
   montarExportar(mapa);
   crearBuscador($('#hueco-buscador'), mapa);

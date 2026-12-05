@@ -11,6 +11,7 @@ import { getDefinicionCapa } from '../catalogo/catalogo.js';
 import { suscribir, getEstado } from '../estado/store.js';
 import { crearCapaOL } from './fabrica-capas.js';
 import { iniciarCortinilla, aplicarCortinilla } from './cortinilla.js';
+import { iniciarVistaDoble, sincronizarVistaDoble } from './vista-doble.js';
 
 /** uid de capa activa → capa OpenLayers */
 const capasOL = new globalThis.Map();
@@ -42,6 +43,7 @@ export function crearMapa(target) {
   });
 
   iniciarCortinilla(mapa, document.getElementById(target));
+  iniciarVistaDoble(mapa, document.getElementById(target));
   suscribir(sincronizar);
   sincronizar(getEstado());
   return mapa;
@@ -93,7 +95,9 @@ function sincronizar(estado) {
     }
   }
 
-  aplicarCortinilla(estado.cortinilla ? capasOL.get(estado.cortinilla) ?? null : null);
+  const doble = Boolean(estado.cortinilla) && estado.modoComparar === 'doble';
+  aplicarCortinilla(estado.cortinilla && !doble ? capasOL.get(estado.cortinilla) ?? null : null, Boolean(estado.cortinilla));
+  sincronizarVistaDoble(estado, capasOL, doble);
 }
 
 /** Vista actual en coordenadas geográficas: { centro: [lon, lat], zoom } */

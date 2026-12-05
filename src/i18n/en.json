@@ -104,5 +104,13 @@
   "png.generando": "Generating the image…",
   "png.ok": "Image downloaded.",
   "png.error.cors": "Cannot export: a layer added by URL does not allow copying its images. Hide it and try again.",
-  "png.error.otro": "The image could not be generated."
+  "png.error.otro": "The image could not be generated.",
+  "comparar.modo": "Comparison mode",
+  "comparar.cortinilla": "Swipe",
+  "comparar.doble": "Side by side",
+  "doble.con": "With: {capa}",
+  "doble.sin": "Without: {capa}",
+  "medir.distancia": "Measure distance (double-click to finish, Esc to cancel)",
+  "medir.area": "Measure area (double-click to close, Esc to cancel)",
+  "medir.borrar": "Clear measurements"
 }

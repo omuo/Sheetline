@@ -4,11 +4,12 @@
  */
 import { getRenderPixel } from 'ol/render.js';
 import { t, alCambiarIdioma } from '../i18n/i18n.js';
-import { getEstado, setPosicionCortinilla } from '../estado/store.js';
+import { getEstado, setPosicionCortinilla, setModoComparar } from '../estado/store.js';
 
 let mapa;
 let asa;
 let capaActual = null;
+let selectorModo;
 
 function antesDeDibujar(evento) {
   const ctx = evento.context;
@@ -48,9 +49,26 @@ export function iniciarCortinilla(mapaOL, contenedor) {
   asa.append(agarre);
   contenedor.append(asa);
 
+  // Selector de modo de comparación (visible mientras hay una capa comparada)
+  selectorModo = document.createElement('div');
+  selectorModo.className = 'selector-modo';
+  selectorModo.hidden = true;
+  selectorModo.setAttribute('role', 'group');
+  for (const modo of ['cortinilla', 'doble']) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.dataset.modo = modo;
+    b.addEventListener('click', () => setModoComparar(modo));
+    selectorModo.append(b);
+  }
+  contenedor.append(selectorModo);
+
   const traducir = () => {
     asa.title = t('cortinilla.arrastrar');
     asa.setAttribute('aria-label', t('cortinilla.arrastrar'));
+    selectorModo.setAttribute('aria-label', t('comparar.modo'));
+    selectorModo.querySelector('[data-modo=cortinilla]').textContent = `⇔ ${t('comparar.cortinilla')}`;
+    selectorModo.querySelector('[data-modo=doble]').textContent = `◫ ${t('comparar.doble')}`;
   };
   traducir();
   alCambiarIdioma(traducir);
@@ -89,7 +107,13 @@ function colocarAsa() {
 }
 
 /** Aplica la cortinilla a una capa de OpenLayers (o la quita con null). */
-export function aplicarCortinilla(capaOL) {
+export function aplicarCortinilla(capaOL, comparando = Boolean(capaOL)) {
+  selectorModo.hidden = !comparando;
+  const modo = getEstado().modoComparar;
+  selectorModo.querySelectorAll('button').forEach((b) => {
+    b.classList.toggle('activo', b.dataset.modo === modo);
+    b.setAttribute('aria-pressed', String(b.dataset.modo === modo));
+  });
   if (capaOL === capaActual) {
     if (capaActual) { colocarAsa(); mapa.render(); }
     return;

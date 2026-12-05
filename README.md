@@ -18,9 +18,10 @@ Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vue
 |---|---|
 | **Catálogo** | 110 capas listas para usar, agrupadas por categoría y con filtro de texto. |
 | **Panel de capas** | Mostrar u ocultar, opacidad, reordenar arrastrando y quitar. |
-| **Cortinilla** | Compara una capa con las de debajo deslizando una línea (por ejemplo, 1956 frente a hoy). |
+| **Comparar** | Cortinilla (una línea que se desliza) o vista doble (dos mapas sincronizados lado a lado) para ver una capa frente a las de debajo. |
+| **Medir** | Distancias y áreas con cálculo geodésico. |
 | **Añadir servicio por URL** | Pega la dirección de cualquier WMS o WMTS con https y el visor lee sus capas. |
-| **Consulta al hacer clic** | Coordenadas (lat/lon y UTM), cota del terreno y datos de las capas WMS visibles: fecha del vuelo, hoja del MTN, municipio, planimetría… |
+| **Consulta al hacer clic** | Coordenadas (lat/lon y UTM), cota del terreno y datos de las capas visibles: fecha del vuelo, hoja y año de la primera edición del MTN, municipio, planimetría… |
 | **Buscador** | Municipios, poblaciones, calles y portales (CartoCiudad), y picos, sierras, ríos y parajes (Nomenclátor del IGN). |
 | **Línea de tiempo** | Deslizador de 1929 a hoy sobre una misma capa, con reproducción y aviso de las fechas sin imagen en la zona. |
 | **Exportar imagen** | Descarga la vista como PNG con escala y atribuciones. |
@@ -147,9 +148,10 @@ Código bajo licencia [MIT](LICENSE). La cartografía pertenece a cada proveedor
 
 - **Catalogue** of 110 ready-to-use layers grouped by category, with a text filter.
 - **Layer panel**: show/hide, opacity, drag to reorder, remove.
-- **Swipe tool** to compare a layer with the ones below (e.g. 1956 vs today).
+- **Compare** a layer with the ones below using a swipe line or a synchronised side-by-side view.
+- **Measure** distances and areas (geodesic).
 - **Add any WMS/WMTS by URL** (https only).
-- **Click to query**: coordinates (lat/lon and UTM), terrain elevation and attributes from visible WMS layers.
+- **Click to query**: coordinates (lat/lon and UTM), terrain elevation and attributes from visible layers.
 - **Search** for places, streets and addresses (CartoCiudad) and for peaks, rivers and localities (IGN Gazetteer).
 - **Timeline** from 1929 to today over a single layer, with playback and coverage hints.
 - **Export** the current view as a PNG image with scale and attributions.

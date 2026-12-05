@@ -22,7 +22,8 @@ export async function consultarPunto(mapa, coordenada) {
   const consultables = [...getEstado().capas].reverse().filter((c) => {
     if (!c.visible) return false;
     const def = getDefinicionCapa(c.servicio, c.capa);
-    return def && def.servicio.tipo === 'WMS' && def.servicio.consulta && def.capa.consultable !== false;
+    if (!def || !def.servicio.consulta || def.capa.consultable === false) return false;
+    return def.servicio.tipo === 'WMS' || (def.servicio.tipo === 'WMTS' && !def.servicio.capabilities);
   });
 
   const peticiones = consultables.map(async (c) => {
@@ -30,11 +31,16 @@ export async function consultarPunto(mapa, coordenada) {
     const fuente = getCapaOL(c.uid)?.getSource();
     const formato = servicio.infoFormato ?? 'text/html';
     const base = { titulo: capa.titulo };
-    if (!fuente?.getFeatureInfoUrl) return { ...base, tipo: 'error' };
-    const url = fuente.getFeatureInfoUrl(coordenada, resolucion, 'EPSG:3857', {
-      INFO_FORMAT: formato,
-      FEATURE_COUNT: 5,
-    });
+    let url;
+    if (servicio.tipo === 'WMTS') {
+      url = urlInfoWmts(servicio, capa, fuente, coordenada, resolucion, formato);
+    } else if (fuente?.getFeatureInfoUrl) {
+      url = fuente.getFeatureInfoUrl(coordenada, resolucion, 'EPSG:3857', {
+        INFO_FORMAT: formato,
+        FEATURE_COUNT: 5,
+      });
+    }
+    if (!url) return { ...base, tipo: 'error' };
     try {
       const texto = await descargar(url);
       return { ...base, ...interpretar(texto, formato) };
@@ -45,6 +51,30 @@ export async function consultarPunto(mapa, coordenada) {
 
   const [cota, ...resultados] = await Promise.all([consultarCota(coordenada, resolucion), ...peticiones]);
   return { lonlat, cota, resultados };
+}
+
+/**
+ * GetFeatureInfo de WMTS (KVP) para capas pedidas por plantilla GoogleMapsCompatible:
+ * se calcula la tesela y el píxel del clic con la rejilla de la propia fuente.
+ */
+function urlInfoWmts(servicio, capa, fuente, coordenada, resolucion, formato) {
+  const rejilla = fuente?.getTileGrid?.();
+  if (!rejilla) return null;
+  const z = rejilla.getZForResolution(resolucion, 0);
+  const [tz, x, y] = rejilla.getTileCoordForCoordAndZ(coordenada, z);
+  const ext = rejilla.getTileCoordExtent([tz, x, y]);
+  const tam = rejilla.getTileSize(tz);
+  const lado = Array.isArray(tam) ? tam[0] : tam;
+  const i = Math.floor(((coordenada[0] - ext[0]) / (ext[2] - ext[0])) * lado);
+  const j = Math.floor(((ext[3] - coordenada[1]) / (ext[3] - ext[1])) * lado);
+  const params = new URLSearchParams({
+    service: 'WMTS', request: 'GetFeatureInfo', version: '1.0.0',
+    layer: capa.id, style: capa.estilo ?? servicio.estilo ?? 'default',
+    format: capa.formato ?? servicio.formato ?? 'image/png', infoformat: formato,
+    tilematrixset: capa.matriz ?? servicio.matriz ?? 'GoogleMapsCompatible',
+    tilematrix: String(tz), tilerow: String(y), tilecol: String(x), i: String(i), j: String(j),
+  });
+  return `${servicio.url}${servicio.url.includes('?') ? '&' : '?'}${params}`;
 }
 
 async function descargar(url) {
@@ -112,6 +142,18 @@ function deTextoPlano(texto) {
   }
   if (actual && Object.keys(actual).length) entidades.push(actual);
   if (entidades.length) return { tipo: 'tabla', entidades: entidades.map(limpiarPropiedades) };
+  // Formato de texto de GeoServer: bloques "clave = valor" separados por líneas de guiones
+  if (/Results for FeatureType/.test(texto)) {
+    const bloques = texto.split(/^-{5,}\s*$/m).map((b) => {
+      const props = {};
+      for (const linea of b.split(/\r?\n/)) {
+        const m = linea.match(/^\s*([\w.:-]+)\s*=\s*(.*)$/);
+        if (m && m[2] !== 'null' && !m[2].startsWith('[GEOMETRY')) props[m[1]] = m[2].trim();
+      }
+      return limpiarPropiedades(props);
+    }).filter((p) => Object.keys(p).length);
+    return bloques.length ? { tipo: 'tabla', entidades: bloques } : { tipo: 'vacio' };
+  }
   // Formato desconocido: se muestra tal cual si tiene contenido útil
   const util = texto.replace(/GetFeatureInfo results:|Layer '.*'|Feature \S+:|\s/g, '');
   return util ? { tipo: 'texto', texto: texto.trim() } : { tipo: 'vacio' };
@@ -124,7 +166,7 @@ function deHtml(texto) {
   return textoVisible ? { tipo: 'html', html: sinComentarios } : { tipo: 'vacio' };
 }
 
-const OCULTAS = /^(geom|geometry|the_geom|shape|bbox|gml_id|ruta_servidor|ruta_ftp|gcpfile)$/i;
+const OCULTAS = /^(geom|geometry|the_geom|shape|bbox|boundedBy|gml_id|ruta_servidor|ruta_ftp|gcpfile)$/i;
 
 function limpiarPropiedades(props) {
   const res = {};

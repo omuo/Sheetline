@@ -10,6 +10,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html, body {
   margin: 0;
@@ -468,3 +469,73 @@ body.lateral-oculto .lateral { display: none; }
 .aviso-flotante.ok { background: #2e7d32; }
 .aviso-flotante.error { background: #b3261e; }
 .boton-cabecera:disabled { opacity: 0.5; cursor: progress; }
+
+/* Vista doble y selector de modo de comparación */
+.mapa-doble { flex: 1; position: relative; border-left: 3px solid #fff; box-shadow: -1px 0 0 rgba(31, 58, 95, 0.5); }
+.selector-modo {
+  position: absolute;
+  top: 0.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  display: flex;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.selector-modo button {
+  white-space: nowrap;
+  border: none;
+  background: #fff;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--azul);
+  cursor: pointer;
+}
+.selector-modo button + button { border-left: 1px solid var(--borde); }
+.selector-modo button.activo { background: var(--acento); color: #fff; }
+body.vista-doble .selector-modo { left: 100%; }
+.etiqueta-doble {
+  position: absolute;
+  bottom: 36px;
+  z-index: 15;
+  background: rgba(31, 58, 95, 0.85);
+  color: #fff;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  max-width: 45%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+.etiqueta-doble.izquierda { left: 0.6em; }
+.etiqueta-doble.derecha { left: 0.6em; }
+
+/* Medición */
+.herramientas-medir {
+  position: absolute;
+  top: 4.6em;
+  left: 0.5em;
+  display: flex;
+  flex-direction: column;
+}
+.herramientas-medir button { font-size: 0.95rem; }
+.herramientas-medir button.activo { background: #d84315; color: #fff; }
+#mapa.modo-medir { cursor: crosshair; }
+.etiqueta-medida {
+  background: rgba(216, 67, 21, 0.92);
+  color: #fff;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.etiqueta-medida.en-curso { opacity: 0.85; }
