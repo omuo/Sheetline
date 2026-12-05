@@ -3,10 +3,13 @@ import './estilos/base.css';
 
 import { t, idiomas, getIdioma, setIdioma, alCambiarIdioma } from './i18n/i18n.js';
 import { cargarCatalogo, getCapasIniciales } from './catalogo/catalogo.js';
-import { anadirCapa } from './estado/store.js';
-import { crearMapa } from './mapa/mapa.js';
+import { suscribir, reemplazarCapas } from './estado/store.js';
+import { aplicar, capturar, leerSesion, guardarSesionLuego } from './estado/colecciones.js';
+import { deFragmento, escribirFragmento } from './estado/url.js';
+import { crearMapa, alMoverMapa } from './mapa/mapa.js';
 import { crearPanelCapas } from './ui/panel-capas.js';
 import { crearPanelCatalogo } from './ui/panel-catalogo.js';
+import { crearPanelColecciones } from './ui/panel-colecciones.js';
 
 const $ = (sel) => document.querySelector(sel);
 
@@ -35,6 +38,36 @@ function traducirEstaticos() {
   $('#selector-idioma').title = t('idioma');
 }
 
+/**
+ * Estado inicial, por orden de prioridad:
+ * 1. Enlace compartido (fragmento de la URL)
+ * 2. Última sesión guardada en este navegador
+ * 3. Capas iniciales del catálogo
+ */
+async function restaurarEstado() {
+  const candidatos = [deFragmento(location.hash), leerSesion()].filter(Boolean);
+  for (const col of candidatos) {
+    try {
+      await aplicar(col);
+      return;
+    } catch (err) {
+      console.warn('Estado guardado no válido, se ignora', err);
+    }
+  }
+  reemplazarCapas(getCapasIniciales());
+}
+
+/** Mantiene sincronizados la URL y la sesión guardada con lo que se ve. */
+function persistirCambios() {
+  const guardar = () => {
+    escribirFragmento(capturar());
+    guardarSesionLuego();
+  };
+  suscribir(guardar);
+  alMoverMapa(guardar);
+  guardar();
+}
+
 async function iniciar() {
   montarCabecera();
   const mostrarPanel = montarPestanas();
@@ -51,10 +84,19 @@ async function iniciar() {
     return;
   }
 
-  getCapasIniciales().forEach((c) => anadirCapa(c.servicio, c.capa));
   crearPanelCapas($('#panel-capas'));
   crearPanelCatalogo($('#panel-catalogo'));
+  crearPanelColecciones($('#panel-colecciones'), () => mostrarPanel('panel-capas'));
   mostrarPanel('panel-capas');
+
+  await restaurarEstado();
+  persistirCambios();
+
+  // Si se pega otro enlace del visor en la misma pestaña
+  window.addEventListener('hashchange', () => {
+    const col = deFragmento(location.hash);
+    if (col) aplicar(col).catch((err) => console.warn(err));
+  });
 }
 
 iniciar();

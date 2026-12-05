@@ -61,6 +61,18 @@ export function moverCapa(uid, destino) {
   emitir();
 }
 
+/** Sustituye todas las capas de golpe (al abrir una colección o un enlace). */
+export function reemplazarCapas(lista) {
+  estado.capas = lista.map((c) => ({
+    uid: siguienteUid++,
+    servicio: c.servicio,
+    capa: c.capa,
+    visible: c.visible ?? true,
+    opacidad: c.opacidad ?? 1,
+  }));
+  emitir();
+}
+
 export function estaEnMapa(servicio, capa) {
   return estado.capas.some((c) => c.servicio === servicio && c.capa === capa);
 }

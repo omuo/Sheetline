@@ -1,6 +1,6 @@
 import Map from 'ol/Map.js';
 import View from 'ol/View.js';
-import { fromLonLat } from 'ol/proj.js';
+import { fromLonLat, toLonLat } from 'ol/proj.js';
 import ScaleLine from 'ol/control/ScaleLine.js';
 import { defaults as defaultControls } from 'ol/control/defaults.js';
 
@@ -66,6 +66,33 @@ function sincronizar(estado) {
       capasOL.delete(uid);
     }
   }
+}
+
+/** Vista actual en coordenadas geográficas: { centro: [lon, lat], zoom } */
+export function getVista() {
+  const v = mapa.getView();
+  const [lon, lat] = toLonLat(v.getCenter());
+  return { centro: [redondear(lon, 5), redondear(lat, 5)], zoom: redondear(v.getZoom(), 2) };
+}
+
+export function setVista(vista) {
+  if (!vista || !Array.isArray(vista.centro)) return;
+  const [lon, lat] = vista.centro.map(Number);
+  const zoom = Number(vista.zoom);
+  if (!Number.isFinite(lon) || !Number.isFinite(lat) || !Number.isFinite(zoom)) return;
+  const v = mapa.getView();
+  v.setCenter(fromLonLat([lon, lat]));
+  v.setZoom(Math.max(0, Math.min(zoom, 20)));
+}
+
+/** Avisa cuando el usuario termina de mover o hacer zoom. */
+export function alMoverMapa(fn) {
+  mapa.on('moveend', fn);
+}
+
+function redondear(n, d) {
+  const f = 10 ** d;
+  return Math.round(n * f) / f;
 }
 
 export function getMapa() {
