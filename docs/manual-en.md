@@ -141,7 +141,7 @@ Collections are stored in your browser. Export them to keep them when clearing b
 
 ![Example of an exported image](img/en/12-imagen-exportada.png)
 
-The **Image** button downloads the current view as a **PNG** with a strip at the bottom showing the scale, every provider's required attribution and the date. If the swipe is active, it is included.
+The **Image** button downloads the current view as a **PNG** with a strip at the bottom showing the scale, every provider's required attribution and the date. If the swipe is active, it is included. In side-by-side view both maps appear next to each other, each with its label, along with the attributions of both.
 
 ## 13. FAQ
 

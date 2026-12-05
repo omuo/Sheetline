@@ -40,7 +40,7 @@ Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vue
 | **Consulta al hacer clic** | Coordenadas (lat/lon y UTM), cota del terreno y datos de las capas visibles: fecha del vuelo, hoja y año de la primera edición del MTN, municipio, planimetría… |
 | **Buscador** | Municipios, poblaciones, calles y portales (CartoCiudad), y picos, sierras, ríos y parajes (Nomenclátor del IGN). |
 | **Línea de tiempo** | Deslizador de 1929 a hoy sobre una misma capa, con reproducción y aviso de las fechas sin imagen en la zona. |
-| **Exportar imagen** | Descarga la vista como PNG con escala y atribuciones. |
+| **Exportar imagen** | Descarga la vista como PNG con escala y atribuciones, también en cortinilla y vista doble. |
 | **Colecciones** | Guarda combinaciones de capas con nombre; exporta e importa en JSON. |
 | **Enlace compartible** | La URL contiene la vista y las capas: cópiala y quien la abra verá lo mismo. |
 | **Sesión automática** | Al volver, el visor recuerda dónde lo dejaste. |
@@ -181,7 +181,7 @@ For anyone who uses QGIS only to **view and combine official layers** (orthophot
 | **Click to query** | Coordinates (lat/lon and UTM), terrain elevation and data from the visible layers: flight date, sheet and year of the first edition of the MTN, municipality, planimetry… |
 | **Search** | Municipalities, towns, streets and addresses (CartoCiudad), and peaks, ranges, rivers and localities (IGN Gazetteer). |
 | **Timeline** | Slider from 1929 to today over a single layer, with playback and a warning for dates with no imagery in the area. |
-| **Export image** | Downloads the view as a PNG with scale and attributions. |
+| **Export image** | Downloads the view as a PNG with scale and attributions, also in swipe and side-by-side view. |
 | **Collections** | Save named layer combinations; export and import as JSON. |
 | **Shareable link** | The URL holds the view and the layers: copy it and whoever opens it will see the same. |
 | **Automatic session** | When you come back, the viewer remembers where you left off. |

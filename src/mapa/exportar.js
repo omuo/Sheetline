@@ -3,30 +3,83 @@
  * las atribuciones obligatorias de cada proveedor, la escala y la fecha.
  */
 import { getEstado } from '../estado/store.js';
+import { getVistaDobleActiva } from './vista-doble.js';
 
 export class ErrorExportar extends Error {}
 
-export function exportarPNG(mapa, { titulo = '', pieWeb = 'sheetline.buquesdeguerra.com' } = {}) {
-  return new Promise((resolver, rechazar) => {
-    mapa.once('rendercomplete', () => {
-      try {
-        const lienzo = componer(mapa, titulo, pieWeb);
-        lienzo.toBlob((blob) => {
-          if (!blob) { rechazar(new ErrorExportar('vacio')); return; }
-          descargar(blob, nombreArchivo());
-          resolver();
-        }, 'image/png');
-      } catch (err) {
-        // SecurityError: alguna imagen sin CORS (servicio añadido por URL) "contamina" el lienzo
-        rechazar(new ErrorExportar(err?.name === 'SecurityError' ? 'cors' : 'otro'));
-      }
-    });
+export async function exportarPNG(mapa, { titulo = '', pieWeb = 'sheetline.buquesdeguerra.com' } = {}) {
+  const doble = getVistaDobleActiva();
+  const mapas = doble ? [mapa, doble.mapa] : [mapa];
+  await Promise.all(mapas.map(renderCompleto));
+  let lienzo;
+  try {
+    lienzo = componer(mapas, doble ? doble.etiquetas : null, titulo, pieWeb);
+  } catch (err) {
+    throw new ErrorExportar('otro');
+  }
+  const blob = await new Promise((resolver, rechazar) => {
+    try {
+      lienzo.toBlob(resolver, 'image/png');
+    } catch (err) {
+      // SecurityError: alguna imagen sin CORS (servicio añadido por URL) "contamina" el lienzo
+      rechazar(new ErrorExportar(err?.name === 'SecurityError' ? 'cors' : 'otro'));
+    }
+  });
+  if (!blob) throw new ErrorExportar('vacio');
+  descargar(blob, nombreArchivo());
+}
+
+function renderCompleto(mapa) {
+  return new Promise((resolver) => {
+    mapa.once('rendercomplete', resolver);
     mapa.renderSync();
   });
 }
 
-function componer(mapa, titulo, pieWeb) {
-  const [ancho, alto] = mapa.getSize();
+/** Copia los <canvas> de las capas de un mapa en el contexto, desplazados `dx` píxeles CSS. */
+function pintarCapas(ctx, mapa, dx, ratio) {
+  mapa.getViewport().querySelectorAll('.ol-layer canvas, canvas.ol-layer').forEach((c) => {
+    if (c.width === 0) return;
+    const opacidad = c.parentNode.style.opacity || c.style.opacity;
+    ctx.globalAlpha = opacidad === '' ? 1 : Number(opacidad);
+    ctx.setTransform(ratio, 0, 0, ratio, dx * ratio, 0);
+    const fondo = c.parentNode.style.backgroundColor;
+    if (fondo) {
+      ctx.fillStyle = fondo;
+      ctx.fillRect(0, 0, c.width, c.height);
+    }
+    const m = c.style.transform.match(/^matrix\(([^(]*)\)$/);
+    const matriz = m ? m[1].split(',').map(Number) : [c.style.width ? parseFloat(c.style.width) / c.width : 1, 0, 0,
+      c.style.height ? parseFloat(c.style.height) / c.height : 1, 0, 0];
+    ctx.setTransform(matriz[0] * ratio, matriz[1], matriz[2], matriz[3] * ratio,
+      (matriz[4] + dx) * ratio, matriz[5] * ratio);
+    ctx.drawImage(c, 0, 0);
+  });
+  ctx.globalAlpha = 1;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+}
+
+/** Etiqueta tipo "píldora" en la esquina superior izquierda de cada mitad (vista doble). */
+function pintarEtiqueta(ctx, texto, x, maxAncho) {
+  ctx.font = '600 12px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
+  ctx.textBaseline = 'middle';
+  let t = texto;
+  while (t.length > 6 && ctx.measureText(t).width > maxAncho - 40) t = `${t.slice(0, -2).trimEnd()}…`;
+  const w = ctx.measureText(t).width + 20;
+  ctx.fillStyle = 'rgba(19,43,69,0.88)';
+  ctx.beginPath();
+  ctx.roundRect(x + 10, 10, w, 24, 12);
+  ctx.fill();
+  ctx.fillStyle = '#ffffff';
+  ctx.fillText(t, x + 20, 22);
+}
+
+function componer(mapas, etiquetas, titulo, pieWeb) {
+  const [mapa] = mapas;
+  const tamanos = mapas.map((m) => m.getSize());
+  const separador = mapas.length > 1 ? 3 : 0;
+  const ancho = tamanos.reduce((suma, [a]) => suma + a, 0) + separador;
+  const alto = Math.max(...tamanos.map(([, h]) => h));
   const ratio = window.devicePixelRatio || 1;
   const altoPie = 26;
   const lienzo = document.createElement('canvas');
@@ -38,27 +91,21 @@ function componer(mapa, titulo, pieWeb) {
 
   // Cada capa de OpenLayers tiene su propio <canvas>: se copian en orden con su opacidad y transformación
   const viewport = mapa.getViewport();
-  viewport.querySelectorAll('.ol-layer canvas, canvas.ol-layer').forEach((c) => {
-    if (c.width === 0) return;
-    const opacidad = c.parentNode.style.opacity || c.style.opacity;
-    ctx.globalAlpha = opacidad === '' ? 1 : Number(opacidad);
-    const fondo = c.parentNode.style.backgroundColor;
-    if (fondo) {
-      ctx.fillStyle = fondo;
-      ctx.fillRect(0, 0, c.width, c.height);
+  pintarCapas(ctx, mapa, 0, ratio);
+  if (mapas.length > 1) {
+    const anchoIzq = tamanos[0][0];
+    pintarCapas(ctx, mapas[1], anchoIzq + separador, ratio);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(anchoIzq, 0, separador, alto);
+    if (etiquetas) {
+      pintarEtiqueta(ctx, etiquetas[0], 0, anchoIzq);
+      pintarEtiqueta(ctx, etiquetas[1], anchoIzq + separador, tamanos[1][0]);
     }
-    const m = c.style.transform.match(/^matrix\(([^(]*)\)$/);
-    const matriz = m ? m[1].split(',').map(Number) : [c.style.width ? parseFloat(c.style.width) / c.width : 1, 0, 0,
-      c.style.height ? parseFloat(c.style.height) / c.height : 1, 0, 0];
-    ctx.setTransform(matriz[0] * ratio, matriz[1], matriz[2], matriz[3] * ratio, matriz[4] * ratio, matriz[5] * ratio);
-    ctx.drawImage(c, 0, 0);
-  });
-  ctx.globalAlpha = 1;
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
 
   // Línea de la cortinilla, si está activa
   const { cortinilla, cortinillaPos } = getEstado();
-  if (cortinilla) {
+  if (cortinilla && mapas.length === 1) {
     const x = Math.round(ancho * cortinillaPos);
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(x - 1.5, 0, 3, alto);
@@ -89,8 +136,9 @@ function componer(mapa, titulo, pieWeb) {
     x += Math.max(anchoEscala, ctx.measureText(escala.textContent).width + 8) + 14;
   }
 
-  const atribuciones = [...viewport.querySelectorAll('.ol-attribution li')]
-    .map((li) => li.textContent.trim()).filter(Boolean);
+  // Atribuciones de todos los mapas, sin repetir
+  const atribuciones = [...new Set(mapas.flatMap((m) => [...m.getViewport().querySelectorAll('.ol-attribution li')]
+    .map((li) => li.textContent.trim())).filter(Boolean))];
   const fecha = new Date().toLocaleDateString(document.documentElement.lang || undefined);
   const derecha = [titulo, pieWeb, fecha].filter(Boolean).join(' · ');
   ctx.fillStyle = '#5f6b7a';

@@ -141,7 +141,7 @@ Las colecciones se guardan en tu navegador. Para no perderlas al limpiar datos o
 
 ![Ejemplo de imagen exportada](img/es/12-imagen-exportada.png)
 
-El botón **Imagen** descarga la vista actual como **PNG** con una franja inferior que incluye la escala, las atribuciones obligatorias de cada proveedor y la fecha. Si la cortinilla está activa, la imagen la incluye.
+El botón **Imagen** descarga la vista actual como **PNG** con una franja inferior que incluye la escala, las atribuciones obligatorias de cada proveedor y la fecha. Si la cortinilla está activa, la imagen la incluye. En vista doble salen los dos mapas lado a lado, cada uno con su etiqueta, y las atribuciones de ambos.
 
 ## 13. Preguntas frecuentes
 

@@ -53,6 +53,12 @@ function pintarEtiquetas() {
   etiquetaDer.textContent = t('doble.sin', { capa });
 }
 
+/** Para exportar: el mapa derecho y los textos de las etiquetas, o null si la vista doble no está activa. */
+export function getVistaDobleActiva() {
+  if (!activa) return null;
+  return { mapa: mapa2, etiquetas: [etiquetaIzq.textContent, etiquetaDer.textContent] };
+}
+
 /** Refleja el estado en el mapa derecho. `capasOL` son las capas del mapa principal por uid. */
 export function sincronizarVistaDoble(estado, capasOL, doble) {
   if (doble !== activa) {

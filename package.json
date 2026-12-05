@@ -1,6 +1,6 @@
 {
   "name": "visor-gis",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "private": true,
   "description": "Sheetline: visor web ligero de cartografía oficial y vuelos históricos (WMS/WMTS)",
   "license": "MIT",
