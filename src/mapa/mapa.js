@@ -45,7 +45,12 @@ function sincronizar(estado) {
     if (!capa) {
       const def = getDefinicionCapa(c.servicio, c.capa);
       if (!def) return;
-      capa = crearCapaOL(def.servicio, def.capa);
+      try {
+        capa = crearCapaOL(def.servicio, def.capa);
+      } catch (err) {
+        console.error(err);
+        return;
+      }
       capasOL.set(c.uid, capa);
       mapa.addLayer(capa);
     }

@@ -1,0 +1,97 @@
+{
+ "id": "francia",
+ "nombre": {
+  "es": "Francia · IGN Géoplateforme",
+  "en": "France · IGN Géoplateforme"
+ },
+ "pais": "FR",
+ "servicios": [
+  {
+   "id": "fr-geoplateforme",
+   "tipo": "WMTS",
+   "url": "https://data.geopf.fr/wmts",
+   "atribucion": "© <a href=\"https://www.ign.fr\" target=\"_blank\" rel=\"noopener\">IGN France</a> · Géoplateforme",
+   "categoria": "topografico",
+   "estilo": "normal",
+   "capas": [
+    {
+     "id": "GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2",
+     "titulo": {
+      "es": "Francia: Plan IGN",
+      "en": "France: Plan IGN"
+     },
+     "formato": "image/png",
+     "matriz": "PM_0_19",
+     "maxZoom": 19,
+     "categoria": "mapa-base"
+    },
+    {
+     "id": "ORTHOIMAGERY.ORTHOPHOTOS",
+     "titulo": {
+      "es": "Francia: ortofotos actuales",
+      "en": "France: current orthophotos"
+     },
+     "formato": "image/jpeg",
+     "matriz": "PM_0_19",
+     "maxZoom": 19,
+     "categoria": "ortofoto"
+    },
+    {
+     "id": "ORTHOIMAGERY.ORTHOPHOTOS.1950-1965",
+     "titulo": {
+      "es": "Francia: fotografías aéreas 1950-1965",
+      "en": "France: aerial photos 1950-1965"
+     },
+     "formato": "image/png",
+     "estilo": "BDORTHOHISTORIQUE",
+     "matriz": "PM_0_18",
+     "minZoom": 13,
+     "maxZoom": 18,
+     "categoria": "historico"
+    },
+    {
+     "id": "GEOGRAPHICALGRIDSYSTEMS.ETATMAJOR40",
+     "titulo": {
+      "es": "Francia: Carte de l'état-major (1820-1866)",
+      "en": "France: État-major map (1820-1866)"
+     },
+     "formato": "image/jpeg",
+     "matriz": "PM_6_15",
+     "minZoom": 6,
+     "maxZoom": 15,
+     "categoria": "historico"
+    },
+    {
+     "id": "ELEVATION.SLOPES",
+     "titulo": {
+      "es": "Francia: relieve sombreado",
+      "en": "France: shaded relief"
+     },
+     "formato": "image/jpeg",
+     "matriz": "PM_6_14",
+     "minZoom": 6,
+     "maxZoom": 14,
+     "categoria": "elevaciones"
+    },
+    {
+     "id": "LIMITES_ADMINISTRATIVES_EXPRESS.LATEST",
+     "titulo": {
+      "es": "Francia: límites administrativos",
+      "en": "France: administrative boundaries"
+     },
+     "formato": "image/png",
+     "matriz": "PM_6_16",
+     "minZoom": 6,
+     "maxZoom": 16,
+     "categoria": "limites"
+    }
+   ],
+   "extension": [
+    -5.5,
+    41.2,
+    10.0,
+    51.3
+   ]
+  }
+ ]
+}

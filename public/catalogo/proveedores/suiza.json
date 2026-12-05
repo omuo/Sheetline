@@ -1,0 +1,66 @@
+{
+ "id": "suiza",
+ "nombre": {
+  "es": "Suiza · swisstopo",
+  "en": "Switzerland · swisstopo"
+ },
+ "pais": "CH",
+ "servicios": [
+  {
+   "id": "ch-swisstopo",
+   "tipo": "XYZ",
+   "url": "https://wmts.geo.admin.ch/1.0.0/",
+   "atribucion": "© <a href=\"https://www.swisstopo.admin.ch\" target=\"_blank\" rel=\"noopener\">swisstopo</a>",
+   "categoria": "topografico",
+   "capas": [
+    {
+     "id": "ch.swisstopo.pixelkarte-farbe",
+     "titulo": {
+      "es": "Suiza: mapa nacional en color",
+      "en": "Switzerland: national map (colour)"
+     },
+     "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg",
+     "maxZoom": 18
+    },
+    {
+     "id": "ch.swisstopo.swissimage",
+     "titulo": {
+      "es": "Suiza: ortofoto SWISSIMAGE",
+      "en": "Switzerland: SWISSIMAGE orthophoto"
+     },
+     "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.swissimage/default/current/3857/{z}/{x}/{y}.jpeg",
+     "maxZoom": 20,
+     "categoria": "ortofoto"
+    },
+    {
+     "id": "ch.swisstopo.hiks-dufour",
+     "titulo": {
+      "es": "Suiza: mapa Dufour (1845-1865)",
+      "en": "Switzerland: Dufour map (1845-1865)"
+     },
+     "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.hiks-dufour/default/current/3857/{z}/{x}/{y}.png",
+     "maxZoom": 17,
+     "categoria": "historico",
+     "minZoom": 8
+    },
+    {
+     "id": "ch.swisstopo.hiks-siegfried",
+     "titulo": {
+      "es": "Suiza: mapa Siegfried (1870-1926)",
+      "en": "Switzerland: Siegfried map (1870-1926)"
+     },
+     "url": "https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.hiks-siegfried/default/current/3857/{z}/{x}/{y}.png",
+     "maxZoom": 18,
+     "categoria": "historico",
+     "minZoom": 8
+    }
+   ],
+   "extension": [
+    5.9,
+    45.8,
+    10.6,
+    47.9
+   ]
+  }
+ ]
+}

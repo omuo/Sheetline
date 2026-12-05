@@ -1,7 +1,11 @@
 {
  "version": 1,
  "proveedores": [
-  "ign"
+  "ign",
+  "eox",
+  "nasa",
+  "francia",
+  "suiza"
  ],
  "inicial": [
   {

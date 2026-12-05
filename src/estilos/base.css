@@ -150,3 +150,42 @@ body { display: flex; flex-direction: column; }
   cursor: pointer;
 }
 .item-catalogo button:disabled { color: #3a8a4a; cursor: default; background: #eef7f0; }
+
+/* Añadir servicio por URL */
+.bloque-url {
+  background: var(--azul-claro);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.bloque-url summary { cursor: pointer; font-weight: 600; color: var(--azul); padding: 0.2rem 0; }
+.bloque-url form { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
+.bloque-url input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--borde);
+  border-radius: 5px;
+  font: inherit;
+  font-size: 0.85rem;
+}
+.bloque-url button {
+  padding: 0.35rem 0.7rem;
+  border: none;
+  border-radius: 5px;
+  background: var(--acento);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.bloque-url button:disabled { opacity: 0.6; cursor: progress; }
+.estado-url { margin: 0.4rem 0 0.1rem; font-size: 0.8rem; }
+.estado-url:empty { display: none; }
+.estado-url.ok { color: #2e7d32; }
+.estado-url.error { color: #b3261e; }
+.estado-url.info { color: var(--suave); }
+.item-catalogo.no-soportada span:first-child { color: var(--suave); }
+
+/* Separador entre atribuciones de distintos proveedores */
+.ol-attribution li + li::before { content: " · "; }

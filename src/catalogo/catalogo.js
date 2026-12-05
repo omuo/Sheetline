@@ -6,6 +6,10 @@
 const servicios = new Map();
 const proveedores = [];
 let inicial = [];
+const oyentes = new Set();
+
+/** Proveedor virtual para los servicios añadidos por URL */
+const propios = { id: 'propios', nombre: { es: 'Mis servicios', en: 'My services' }, pais: '', servicios: [] };
 
 const base = import.meta.env.BASE_URL;
 
@@ -26,6 +30,22 @@ export async function cargarCatalogo() {
 function comprobar(resp) {
   if (!resp.ok) throw new Error(`HTTP ${resp.status} en ${resp.url}`);
   return resp.json();
+}
+
+/** Registra un servicio leído en tiempo de ejecución (añadido por URL). */
+export function registrarServicio(def) {
+  const existente = propios.servicios.findIndex((s) => s.id === def.id);
+  if (existente >= 0) propios.servicios.splice(existente, 1, def);
+  else propios.servicios.push(def);
+  if (!proveedores.includes(propios)) proveedores.push(propios);
+  servicios.set(def.id, { ...def, proveedor: propios.id });
+  oyentes.forEach((fn) => fn());
+  return def.id;
+}
+
+export function alCambiarCatalogo(fn) {
+  oyentes.add(fn);
+  return () => oyentes.delete(fn);
 }
 
 export function getProveedores() {

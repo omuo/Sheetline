@@ -53,7 +53,7 @@ async function iniciar() {
 
   getCapasIniciales().forEach((c) => anadirCapa(c.servicio, c.capa));
   crearPanelCapas($('#panel-capas'));
-  crearPanelCatalogo($('#panel-catalogo'), () => {});
+  crearPanelCatalogo($('#panel-catalogo'));
   mostrarPanel('panel-capas');
 }
 

@@ -21,5 +21,20 @@
   "categoria.elevaciones": "Elevaciones y relieve",
   "categoria.limites": "Límites",
   "categoria.tematico": "Temáticos",
-  "idioma": "Idioma"
+  "idioma": "Idioma",
+  "categoria.propios": "Mis servicios",
+  "url.titulo": "➕ Añadir servicio WMS/WMTS por URL",
+  "url.leer": "Leer",
+  "url.leyendo": "Leyendo el servicio…",
+  "url.ok": "{servicio} ({tipo}): {n} capas disponibles en «Mis servicios».",
+  "url.noSoportada": "Esta capa no se ofrece en una proyección compatible (EPSG:3857 o EPSG:4326).",
+  "url.error.url-invalida": "La dirección no es válida.",
+  "url.error.solo-https": "Solo se admiten servicios https:// (el visor se sirve por HTTPS).",
+  "url.error.red-o-cors": "No se pudo conectar. El servidor puede estar caído o no permitir el acceso desde otras webs (CORS).",
+  "url.error.http": "El servidor respondió con un error.",
+  "url.error.excepcion": "El servidor devolvió un error al pedir el GetCapabilities.",
+  "url.error.no-es-wms": "La respuesta no es un GetCapabilities válido.",
+  "url.error.no-es-wmts": "La respuesta no es un GetCapabilities válido.",
+  "url.error.sin-capas": "El servicio no tiene capas en una proyección compatible.",
+  "url.error.no-leido": "No se pudo leer el servicio como WMS ni como WMTS."
 }

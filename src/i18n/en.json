@@ -21,5 +21,20 @@
   "categoria.elevaciones": "Elevation and relief",
   "categoria.limites": "Boundaries",
   "categoria.tematico": "Thematic",
-  "idioma": "Language"
+  "idioma": "Language",
+  "categoria.propios": "My services",
+  "url.titulo": "➕ Add a WMS/WMTS service by URL",
+  "url.leer": "Read",
+  "url.leyendo": "Reading the service…",
+  "url.ok": "{servicio} ({tipo}): {n} layers available in “My services”.",
+  "url.noSoportada": "This layer is not offered in a compatible projection (EPSG:3857 or EPSG:4326).",
+  "url.error.url-invalida": "The address is not valid.",
+  "url.error.solo-https": "Only https:// services are supported (the viewer is served over HTTPS).",
+  "url.error.red-o-cors": "Could not connect. The server may be down or may not allow access from other websites (CORS).",
+  "url.error.http": "The server returned an error.",
+  "url.error.excepcion": "The server returned an error for GetCapabilities.",
+  "url.error.no-es-wms": "The response is not a valid GetCapabilities document.",
+  "url.error.no-es-wmts": "The response is not a valid GetCapabilities document.",
+  "url.error.sin-capas": "The service has no layers in a compatible projection.",
+  "url.error.no-leido": "The service could not be read as WMS or WMTS."
 }

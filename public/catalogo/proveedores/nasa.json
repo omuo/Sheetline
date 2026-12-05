@@ -1,0 +1,46 @@
+{
+ "id": "nasa",
+ "nombre": {
+  "es": "NASA GIBS",
+  "en": "NASA GIBS"
+ },
+ "pais": "US",
+ "servicios": [
+  {
+   "id": "nasa-gibs",
+   "tipo": "XYZ",
+   "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/",
+   "categoria": "satelite",
+   "atribucion": "Imágenes: <a href=\"https://earthdata.nasa.gov/gibs\" target=\"_blank\" rel=\"noopener\">NASA GIBS</a> (ESDIS)",
+   "capas": [
+    {
+     "id": "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+     "titulo": {
+      "es": "NASA VIIRS color real (último día disponible)",
+      "en": "NASA VIIRS true colour (latest day)"
+     },
+     "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_SNPP_CorrectedReflectance_TrueColor/default/default/GoogleMapsCompatible_Level9/{z}/{y}/{x}.jpg",
+     "maxZoom": 9
+    },
+    {
+     "id": "BlueMarble_ShadedRelief_Bathymetry",
+     "titulo": {
+      "es": "NASA Blue Marble con relieve y batimetría",
+      "en": "NASA Blue Marble shaded relief and bathymetry"
+     },
+     "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/BlueMarble_ShadedRelief_Bathymetry/default/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.jpeg",
+     "maxZoom": 8
+    },
+    {
+     "id": "VIIRS_Black_Marble",
+     "titulo": {
+      "es": "NASA Black Marble (luces nocturnas)",
+      "en": "NASA Black Marble (night lights)"
+     },
+     "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/default/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png",
+     "maxZoom": 8
+    }
+   ]
+  }
+ ]
+}

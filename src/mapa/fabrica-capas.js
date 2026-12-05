@@ -1,47 +1,87 @@
 import TileLayer from 'ol/layer/Tile.js';
 import XYZ from 'ol/source/XYZ.js';
 import TileWMS from 'ol/source/TileWMS.js';
+import WMTS, { optionsFromCapabilities } from 'ol/source/WMTS.js';
+import { transformExtent } from 'ol/proj.js';
 
 /**
- * Convierte la definición del catálogo en una capa de OpenLayers.
- * - WMTS: plantilla KVP sobre la matriz GoogleMapsCompatible (EPSG:3857),
- *   sin descargar el GetCapabilities.
+ * Convierte la definición de una capa en una capa de OpenLayers.
+ * Tipos admitidos:
+ * - XYZ: plantilla de URL con {z}/{x}/{y} (EPSG:3857).
+ * - WMTS: si el servicio trae su GetCapabilities ya leído (servicios añadidos
+ *   por URL), se usa tal cual; si no, plantilla KVP sobre una matriz
+ *   compatible con EPSG:3857 (GoogleMapsCompatible por defecto).
  * - WMS: TileWMS (teselas de 256 px, cacheables por el navegador).
  */
 export function crearCapaOL(servicio, capa) {
-  const atribucion = servicio.atribucion;
+  const atribucion = capa.atribucion ?? servicio.atribucion;
+  const minZoom = capa.minZoom ?? servicio.minZoom;
+  const maxZoom = capa.maxZoom ?? servicio.maxZoom ?? 20;
   let source;
 
-  if (servicio.tipo === 'WMTS') {
-    const formato = capa.formato ?? servicio.formato ?? 'image/png';
-    const estilo = capa.estilo ?? servicio.estilo ?? 'default';
-    const matriz = capa.matriz ?? servicio.matriz ?? 'GoogleMapsCompatible';
-    const sep = servicio.url.includes('?') ? '&' : '?';
-    source = new XYZ({
-      url:
-        `${servicio.url}${sep}service=WMTS&request=GetTile&version=1.0.0` +
-        `&layer=${encodeURIComponent(capa.id)}&style=${encodeURIComponent(estilo)}` +
-        `&tilematrixset=${encodeURIComponent(matriz)}&format=${encodeURIComponent(formato)}` +
-        `&TileMatrix={z}&TileCol={x}&TileRow={y}`,
-      maxZoom: capa.maxZoom ?? servicio.maxZoom ?? 20,
-      attributions: atribucion,
-    });
-  } else if (servicio.tipo === 'WMS') {
-    source = new TileWMS({
-      url: servicio.url,
-      params: {
-        LAYERS: capa.id,
-        STYLES: capa.estilo ?? '',
-        FORMAT: capa.formato ?? servicio.formato ?? 'image/png',
-        TRANSPARENT: true,
-        VERSION: servicio.version ?? '1.3.0',
-      },
-      attributions: atribucion,
-      transition: 0,
-    });
-  } else {
-    throw new Error(`Tipo de servicio no soportado: ${servicio.tipo}`);
+  switch (servicio.tipo) {
+    case 'XYZ':
+      source = new XYZ({ url: capa.url ?? servicio.url, maxZoom, attributions: atribucion });
+      break;
+
+    case 'WMTS':
+      source = servicio.capabilities
+        ? wmtsDesdeCapabilities(servicio, capa, atribucion)
+        : wmtsPlantilla(servicio, capa, atribucion, maxZoom);
+      break;
+
+    case 'WMS':
+      source = new TileWMS({
+        url: servicio.url,
+        params: {
+          LAYERS: capa.id,
+          STYLES: capa.estilo ?? '',
+          FORMAT: capa.formato ?? servicio.formato ?? 'image/png',
+          TRANSPARENT: true,
+          VERSION: servicio.version ?? '1.3.0',
+        },
+        projection: capa.proyeccion ?? servicio.proyeccion ?? 'EPSG:3857',
+        attributions: atribucion,
+        transition: 0,
+      });
+      break;
+
+    default:
+      throw new Error(`Tipo de servicio no soportado: ${servicio.tipo}`);
   }
 
-  return new TileLayer({ source, preload: 0 });
+  const opciones = { source, preload: 0 };
+  // Por debajo de minZoom la capa no se dibuja ni hace peticiones
+  if (minZoom !== undefined) opciones.minZoom = minZoom - 0.5;
+  // Fuera de la extensión de cobertura tampoco se piden teselas
+  const extension = capa.extension ?? servicio.extension;
+  if (extension) opciones.extent = transformExtent(extension, 'EPSG:4326', 'EPSG:3857');
+  return new TileLayer(opciones);
+}
+
+function wmtsPlantilla(servicio, capa, atribucion, maxZoom) {
+  const formato = capa.formato ?? servicio.formato ?? 'image/png';
+  const estilo = capa.estilo ?? servicio.estilo ?? 'default';
+  const matriz = capa.matriz ?? servicio.matriz ?? 'GoogleMapsCompatible';
+  const sep = servicio.url.includes('?') ? '&' : '?';
+  return new XYZ({
+    url:
+      `${servicio.url}${sep}service=WMTS&request=GetTile&version=1.0.0` +
+      `&layer=${encodeURIComponent(capa.id)}&style=${encodeURIComponent(estilo)}` +
+      `&tilematrixset=${encodeURIComponent(matriz)}&format=${encodeURIComponent(formato)}` +
+      `&TileMatrix={z}&TileCol={x}&TileRow={y}`,
+    maxZoom,
+    attributions: atribucion,
+  });
+}
+
+function wmtsDesdeCapabilities(servicio, capa, atribucion) {
+  const opciones = optionsFromCapabilities(servicio.capabilities, {
+    layer: capa.id,
+    matrixSet: capa.matriz,
+  });
+  if (!opciones) throw new Error(`La capa ${capa.id} no está en el GetCapabilities`);
+  // El visor se sirve por HTTPS: las URL http:// del GetCapabilities se bloquearían
+  opciones.urls = opciones.urls.map((u) => u.replace(/^http:\/\//i, 'https://'));
+  return new WMTS({ ...opciones, attributions: atribucion, wrapX: true });
 }
