@@ -1,8 +1,8 @@
 <p align="center"><img src="../public/icono-512.png" width="96" alt=""></p>
 
-# Manual de uso de Visor GIS
+# Manual de uso de Sheetline
 
-Visor GIS es un visor web de cartografía oficial y vuelos históricos. Funciona en el navegador, sin instalar nada y sin cuentas: abre **https://visor.amorenogomez.com** y empieza.
+Sheetline es un visor web de cartografía oficial y vuelos históricos. Funciona en el navegador, sin instalar nada y sin cuentas: abre **https://sheetline.buquesdeguerra.com** y empieza.
 
 *[English version](manual-en.md)*
 

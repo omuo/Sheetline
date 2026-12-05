@@ -6,7 +6,7 @@ import { getEstado } from '../estado/store.js';
 
 export class ErrorExportar extends Error {}
 
-export function exportarPNG(mapa, { titulo = '', pieWeb = 'visor.amorenogomez.com' } = {}) {
+export function exportarPNG(mapa, { titulo = '', pieWeb = 'sheetline.buquesdeguerra.com' } = {}) {
   return new Promise((resolver, rechazar) => {
     mapa.once('rendercomplete', () => {
       try {
@@ -109,7 +109,7 @@ function componer(mapa, titulo, pieWeb) {
 function nombreArchivo() {
   const d = new Date();
   const p = (n) => String(n).padStart(2, '0');
-  return `visor-gis-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
+  return `sheetline-${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.png`;
 }
 
 function descargar(blob, nombre) {

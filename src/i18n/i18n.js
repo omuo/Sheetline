@@ -2,7 +2,7 @@ import es from './es.json';
 import en from './en.json';
 
 const textos = { es, en };
-const CLAVE = 'visor-gis.idioma';
+const CLAVE = 'sheetline.idioma';
 const oyentes = new Set();
 
 function idiomaInicial() {

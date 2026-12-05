@@ -8,8 +8,8 @@ import { getServicio, getDefinicionCapa, registrarServicio } from '../catalogo/c
 import { leerServicio } from '../catalogo/capabilities.js';
 import { getVista, setVista } from '../mapa/mapa.js';
 
-const CLAVE_SESION = 'visor-gis.sesion';
-const CLAVE_COLECCIONES = 'visor-gis.colecciones';
+const CLAVE_SESION = 'sheetline.sesion';
+const CLAVE_COLECCIONES = 'sheetline.colecciones';
 export const VERSION = 1;
 const MAX_CAPAS = 100;
 const MAX_SERVICIOS = 30;
@@ -155,7 +155,7 @@ export function exportarArchivo(coleccion) {
   const blob = new Blob([datos], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `${nombreArchivo(coleccion.nombre || 'visor-gis')}.json`;
+  a.download = `${nombreArchivo(coleccion.nombre || 'sheetline')}.json`;
   document.body.append(a);
   a.click();
   a.remove();
@@ -176,7 +176,7 @@ export async function leerArchivo(archivo) {
 
 function nombreArchivo(s) {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w.-]+/g, '-').replace(/^-+|-+$/g, '')
-    .slice(0, 60) || 'visor-gis';
+    .slice(0, 60) || 'sheetline';
 }
 
 // --- localStorage protegido ---

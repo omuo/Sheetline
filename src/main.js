@@ -78,7 +78,7 @@ function montarExportar(mapa) {
   });
 }
 
-const CLAVE_LATERAL = 'visor-gis.lateralOculto';
+const CLAVE_LATERAL = 'sheetline.lateralOculto';
 
 /** Botón ☰: oculta o muestra el panel lateral para ver solo el mapa. */
 function montarAlternarLateral(mapa) {
@@ -99,7 +99,7 @@ function montarAlternarLateral(mapa) {
 
 function traducirEstaticos() {
   document.documentElement.lang = getIdioma();
-  document.title = t('app.titulo');
+  document.title = `${t('app.titulo')} · ${t('app.lema')}`;
   $('#titulo').textContent = t('app.titulo');
   document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t(n.dataset.i18n); });
   $('#enlace-codigo').title = t('cabecera.codigo');

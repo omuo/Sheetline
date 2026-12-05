@@ -1,5 +1,5 @@
 {
-  "app.titulo": "GIS Viewer",
+  "app.titulo": "Sheetline",
   "pestana.capas": "Layers",
   "pestana.catalogo": "Catalogue",
   "capas.vacio": "No layers yet. Add some from the Catalogue.",
@@ -55,8 +55,8 @@
   "col.omitidas": "Opened, but {n} layers no longer exist or their service is not responding.",
   "col.enlaceCopiado": "Link copied: opening it shows this map with these layers.",
   "col.copiaManual": "Copy this link:",
-  "col.nombreExportacion": "My GIS Viewer view",
-  "col.error.formato": "The file is not a valid GIS Viewer collection.",
+  "col.nombreExportacion": "My Sheetline view",
+  "col.error.formato": "The file is not a valid Sheetline collection.",
   "col.error.tamano": "The file is too large (1 MB maximum).",
   "info.titulo": "Point information",
   "info.cerrar": "Close",

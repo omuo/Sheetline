@@ -1,5 +1,5 @@
 {
-  "app.titulo": "Visor GIS",
+  "app.titulo": "Sheetline",
   "pestana.capas": "Capas",
   "pestana.catalogo": "Catálogo",
   "capas.vacio": "No hay capas. Añade alguna desde el Catálogo.",
@@ -55,8 +55,8 @@
   "col.omitidas": "Abierta, pero {n} capas ya no existen o su servicio no responde.",
   "col.enlaceCopiado": "Enlace copiado: al abrirlo se verá este mapa con estas capas.",
   "col.copiaManual": "Copia este enlace:",
-  "col.nombreExportacion": "Mi vista del Visor GIS",
-  "col.error.formato": "El archivo no es una colección válida del Visor GIS.",
+  "col.nombreExportacion": "Mi vista de Sheetline",
+  "col.error.formato": "El archivo no es una colección válida de Sheetline.",
   "col.error.tamano": "El archivo es demasiado grande (máximo 1 MB).",
   "info.titulo": "Información del punto",
   "info.cerrar": "Cerrar",

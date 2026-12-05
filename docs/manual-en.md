@@ -1,8 +1,8 @@
 <p align="center"><img src="../public/icono-512.png" width="96" alt=""></p>
 
-# Visor GIS user guide
+# Sheetline user guide
 
-Visor GIS is a web viewer for official maps and historical aerial imagery. It runs in the browser with nothing to install and no account: open **https://visor.amorenogomez.com** and start.
+Sheetline is a web viewer for official maps and historical aerial imagery. It runs in the browser with nothing to install and no account: open **https://sheetline.buquesdeguerra.com** and start.
 
 *[Versión en español](manual-es.md)*
 

@@ -1,8 +1,8 @@
 {
   "name": "visor-gis",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
-  "description": "Visor web ligero de servicios WMS/WMTS del IGN y otros proveedores",
+  "description": "Sheetline: visor web ligero de cartografía oficial y vuelos históricos (WMS/WMTS)",
   "license": "MIT",
   "type": "module",
   "scripts": {

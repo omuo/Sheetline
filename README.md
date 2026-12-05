@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="public/icono-512.png" width="112" alt="Visor GIS">
+  <img src="public/icono-512.png" width="112" alt="Sheetline">
 </p>
 
-<h1 align="center">Visor GIS</h1>
+<h1 align="center">Sheetline</h1>
 
 <p align="center">
   Visor web ligero de cartografía oficial y vuelos históricos<br>
@@ -10,12 +10,12 @@
 </p>
 
 <p align="center">
-  <a href="https://visor.amorenogomez.com"><strong>Abrir el visor · Open the viewer</strong></a>
+  <a href="https://sheetline.buquesdeguerra.com"><strong>Abrir el visor · Open the viewer</strong></a>
   &nbsp;|&nbsp; <a href="docs/manual-es.md">Manual de uso</a>
   &nbsp;|&nbsp; <a href="docs/manual-en.md">User guide</a>
 </p>
 
-<p align="center"><img src="docs/img/vista-previa.png" alt="Visor GIS: cortinilla entre el vuelo de 1956 y la ortofoto actual" width="820"></p>
+<p align="center"><img src="docs/img/vista-previa.png" alt="Sheetline: cortinilla entre el vuelo de 1956 y la ortofoto actual" width="820"></p>
 
 *[English below](#english)*
 
@@ -166,9 +166,9 @@ Código bajo licencia [MIT](LICENSE). La cartografía pertenece a cada proveedor
 
 📘 **Full illustrated guide:** [docs/manual-en.md](docs/manual-en.md)
 
-**Visor GIS** is a lightweight web viewer for overlaying **WMS and WMTS** map services from Spain's National Geographic Institute (IGN) and other agencies. No installation, no accounts.
+**Sheetline** is a lightweight web viewer for overlaying **WMS and WMTS** map services from Spain's National Geographic Institute (IGN) and other agencies. No installation, no accounts.
 
-🌐 **https://visor.amorenogomez.com**
+🌐 **https://sheetline.buquesdeguerra.com**
 
 ### Features
 
