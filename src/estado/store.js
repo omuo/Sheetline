@@ -9,6 +9,8 @@ let siguienteUid = 1;
 
 const estado = {
   capas: [],
+  /** uid de la capa que se compara con la cortinilla (null = desactivada) */
+  cortinilla: null,
 };
 
 /** cambio: información opcional sobre qué ha cambiado, p. ej. { soloOpacidad: true } */
@@ -40,6 +42,7 @@ export function anadirCapa(servicio, capa, opciones = {}) {
 
 export function quitarCapa(uid) {
   estado.capas = estado.capas.filter((c) => c.uid !== uid);
+  if (estado.cortinilla === uid) estado.cortinilla = null;
   emitir();
 }
 
@@ -62,7 +65,14 @@ export function moverCapa(uid, destino) {
 }
 
 /** Sustituye todas las capas de golpe (al abrir una colección o un enlace). */
+/** Activa la cortinilla sobre una capa, o la desactiva si ya lo estaba (o con null). */
+export function alternarCortinilla(uid) {
+  estado.cortinilla = estado.cortinilla === uid ? null : uid;
+  emitir();
+}
+
 export function reemplazarCapas(lista) {
+  estado.cortinilla = null;
   estado.capas = lista.map((c) => ({
     uid: siguienteUid++,
     servicio: c.servicio,

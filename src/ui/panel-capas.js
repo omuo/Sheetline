@@ -1,6 +1,6 @@
 import { t, tx, alCambiarIdioma } from '../i18n/i18n.js';
 import { getDefinicionCapa } from '../catalogo/catalogo.js';
-import { suscribir, getEstado, actualizarCapa, quitarCapa, moverCapa } from '../estado/store.js';
+import { suscribir, getEstado, actualizarCapa, quitarCapa, moverCapa, alternarCortinilla } from '../estado/store.js';
 
 const UMBRAL_AVISO = 15;
 
@@ -55,8 +55,17 @@ export function crearPanelCapas(contenedor) {
     quitar.title = t('capas.quitar');
     quitar.addEventListener('click', () => quitarCapa(c.uid));
 
+    const comparar = el('button', 'comparar', '⇔');
+    comparar.type = 'button';
+    const activa = getEstado().cortinilla === c.uid;
+    comparar.classList.toggle('activa', activa);
+    comparar.setAttribute('aria-pressed', String(activa));
+    comparar.title = t(activa ? 'cortinilla.quitar' : 'cortinilla.activar');
+    comparar.addEventListener('click', () => alternarCortinilla(c.uid));
+    if (activa) li.classList.add('en-cortinilla');
+
     const cabecera = el('div', 'fila');
-    cabecera.append(asa, chk, nombre, quitar);
+    cabecera.append(asa, chk, nombre, comparar, quitar);
 
     const rango = document.createElement('input');
     rango.type = 'range';

@@ -81,5 +81,8 @@
   "buscar.tipo.provincia": "Province",
   "buscar.tipo.comunidad autonoma": "Region",
   "buscar.tipo.Municipio": "Municipality",
-  "buscar.tipo.Provincia": "Province"
+  "buscar.tipo.Provincia": "Province",
+  "cortinilla.activar": "Compare with the swipe: this layer is shown only to the left of the line",
+  "cortinilla.quitar": "Remove the swipe",
+  "cortinilla.arrastrar": "Drag to compare (or use the arrow keys)"
 }

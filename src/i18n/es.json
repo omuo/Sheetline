@@ -81,5 +81,8 @@
   "buscar.tipo.provincia": "Provincia",
   "buscar.tipo.comunidad autonoma": "Comunidad autónoma",
   "buscar.tipo.Municipio": "Municipio",
-  "buscar.tipo.Provincia": "Provincia"
+  "buscar.tipo.Provincia": "Provincia",
+  "cortinilla.activar": "Comparar con la cortinilla: esta capa se verá solo a la izquierda de la línea",
+  "cortinilla.quitar": "Quitar la cortinilla",
+  "cortinilla.arrastrar": "Arrastra para comparar (o usa las flechas del teclado)"
 }

@@ -9,6 +9,7 @@ import { defaults as defaultControls } from 'ol/control/defaults.js';
 import { getDefinicionCapa } from '../catalogo/catalogo.js';
 import { suscribir, getEstado } from '../estado/store.js';
 import { crearCapaOL } from './fabrica-capas.js';
+import { iniciarCortinilla, aplicarCortinilla } from './cortinilla.js';
 
 /** uid de capa activa → capa OpenLayers */
 const capasOL = new globalThis.Map();
@@ -38,6 +39,7 @@ export function crearMapa(target) {
     }),
   });
 
+  iniciarCortinilla(mapa, document.getElementById(target));
   suscribir(sincronizar);
   sincronizar(getEstado());
   return mapa;
@@ -79,6 +81,8 @@ function sincronizar(estado) {
       capasOL.delete(uid);
     }
   }
+
+  aplicarCortinilla(estado.cortinilla ? capasOL.get(estado.cortinilla) ?? null : null);
 }
 
 /** Vista actual en coordenadas geográficas: { centro: [lon, lat], zoom } */
