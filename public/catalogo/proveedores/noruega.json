@@ -1,0 +1,34 @@
+{
+ "id": "noruega",
+ "nombre": {
+  "es": "Noruega · Kartverket",
+  "en": "Norway · Kartverket"
+ },
+ "pais": "NO",
+ "servicios": [
+  {
+   "id": "no-kartverket",
+   "tipo": "XYZ",
+   "url": "https://cache.kartverket.no/",
+   "categoria": "topografico",
+   "atribucion": "© Kartverket · CC BY 4.0",
+   "extension": [
+    4,
+    57.9,
+    31.5,
+    71.3
+   ],
+   "capas": [
+    {
+     "id": "topo",
+     "titulo": {
+      "es": "Noruega: mapa topográfico",
+      "en": "Norway: topographic map"
+     },
+     "url": "https://cache.kartverket.no/v1/wmts/1.0.0/topo/default/webmercator/{z}/{y}/{x}.png",
+     "maxZoom": 18
+    }
+   ]
+  }
+ ]
+}

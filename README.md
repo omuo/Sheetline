@@ -16,7 +16,7 @@ Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vue
 
 | | |
 |---|---|
-| **Catálogo** | 110 capas listas para usar, agrupadas por categoría y con filtro de texto. |
+| **Catálogo** | 127 capas listas para usar, agrupadas por país, agrupadas por categoría y con filtro de texto. |
 | **Panel de capas** | Mostrar u ocultar, opacidad, reordenar arrastrando y quitar. |
 | **Comparar** | Cortinilla (una línea que se desliza) o vista doble (dos mapas sincronizados lado a lado) para ver una capa frente a las de debajo. |
 | **Medir** | Distancias y áreas con cálculo geodésico. |
@@ -42,6 +42,14 @@ Para quien usa QGIS solo para **ver y combinar capas oficiales** (ortofotos, vue
 | **swisstopo** (Suiza) | Mapa nacional, SWISSIMAGE, mapas Dufour y Siegfried | Uso libre con cita a swisstopo |
 | **DGT** (Portugal) | Ortofotos 2007, 2010, 2015, 2018, 2021 (visibles con zoom cercano) | Con atribución a la DGT |
 | **PDOK** (Países Bajos) | Mapa base BRT, ortofoto actual y 2016 | CC0 / CC BY 4.0 |
+| **USGS y NOAA** (Estados Unidos) | Mapa topográfico, ortoimagen e hidrografía (The National Map) y cartas náuticas (no aptas para navegación) | Dominio público |
+| **NRCan** (Canadá) | Mapa base CBMT | Open Government Licence – Canada |
+| **basemap.at** (Austria) | Mapa base y ortofoto | CC BY 4.0 |
+| **NGI** (Bélgica) | Mapa topográfico CartoWeb | Con atribución a NGI-IGN |
+| **Kartverket** (Noruega) | Mapa topográfico | CC BY 4.0 |
+| **GUGiK** (Polonia) y **ČÚZK** (Chequia) | Ortofotos | Con atribución |
+| **GSI** (Japón) | Mapa estándar, ortofoto actual y fotos aéreas de 1945-50, 1961-69 y 1974-78 | Con atribución al GSI |
+| **NSW Spatial Services** (Australia) | Ortofoto de Nueva Gales del Sur | CC BY 4.0 |
 | **BKG y Geobasis NRW** (Alemania) | TopPlusOpen (Alemania y Europa), ortofotos históricas de Renania del Norte-Westfalia (1956, 1970, 1990) | dl-de/by-2-0 / con atribución |
 
 Cada capa muestra en el mapa la atribución que exige su proveedor. El visor no copia ni almacena cartografía: el navegador la pide directamente a cada servicio oficial.
@@ -146,7 +154,7 @@ Código bajo licencia [MIT](LICENSE). La cartografía pertenece a cada proveedor
 
 ### Features
 
-- **Catalogue** of 110 ready-to-use layers grouped by category, with a text filter.
+- **Catalogue** of 127 ready-to-use layers grouped by country grouped by category, with a text filter.
 - **Layer panel**: show/hide, opacity, drag to reorder, remove.
 - **Compare** a layer with the ones below using a swipe line or a synchronised side-by-side view.
 - **Measure** distances and areas (geodesic).
@@ -162,7 +170,7 @@ Código bajo licencia [MIT](LICENSE). La cartografía pertenece a cada proveedor
 
 ### Included sources
 
-IGN/IDEE Spain (CC BY 4.0), Spanish regional SDIs (Catalonia, Andalusia, Navarre, Basque Country, Balearic Islands, Galicia), EOX Sentinel-2 cloudless (2016: CC BY 4.0; 2018 onwards: CC BY-NC-SA 4.0, **non-commercial use only**), NASA GIBS, IGN France Géoplateforme (Licence Ouverte), swisstopo, Portugal DGT, Netherlands PDOK, Germany BKG and Geobasis NRW. Each layer shows the attribution required by its provider. The viewer does not copy or store any map data: the browser requests it directly from each official service.
+IGN/IDEE Spain (CC BY 4.0), Spanish regional SDIs (Catalonia, Andalusia, Navarre, Basque Country, Balearic Islands, Galicia), EOX Sentinel-2 cloudless (2016: CC BY 4.0; 2018 onwards: CC BY-NC-SA 4.0, **non-commercial use only**), NASA GIBS, IGN France Géoplateforme (Licence Ouverte), swisstopo, Portugal DGT, Netherlands PDOK, Germany BKG and Geobasis NRW, Austria, Belgium, Norway, Poland, Czechia, the United States (USGS, NOAA), Canada, Japan and Australia (NSW). Each layer shows the attribution required by its provider. The viewer does not copy or store any map data: the browser requests it directly from each official service.
 
 ### Privacy
 

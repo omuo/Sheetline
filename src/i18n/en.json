@@ -121,5 +121,13 @@
   "pais.CH": "Switzerland",
   "pais.DE": "Germany",
   "pais.NL": "Netherlands",
-  "pais.US": "United States"
+  "pais.US": "United States",
+  "pais.AT": "Austria",
+  "pais.BE": "Belgium",
+  "pais.NO": "Norway",
+  "pais.PL": "Poland",
+  "pais.CZ": "Czechia",
+  "pais.CA": "Canada",
+  "pais.JP": "Japan",
+  "pais.AU": "Australia"
 }

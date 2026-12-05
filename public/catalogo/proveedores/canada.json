@@ -1,0 +1,34 @@
+{
+ "id": "canada",
+ "nombre": {
+  "es": "Canadá · NRCan",
+  "en": "Canada · NRCan"
+ },
+ "pais": "CA",
+ "servicios": [
+  {
+   "id": "ca-cbmt",
+   "tipo": "XYZ",
+   "url": "https://maps-cartes.services.geo.ca/",
+   "categoria": "mapa-base",
+   "atribucion": "© Natural Resources Canada (NRCan) · Open Government Licence – Canada",
+   "extension": [
+    -141,
+    41.6,
+    -52.6,
+    83.2
+   ],
+   "capas": [
+    {
+     "id": "CBMT",
+     "titulo": {
+      "es": "Canadá: mapa base (CBMT)",
+      "en": "Canada: base map (CBMT)"
+     },
+     "url": "https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_CBCT_GEOM_3857/MapServer/tile/{z}/{y}/{x}",
+     "maxZoom": 17
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "id": "belgica",
+ "nombre": {
+  "es": "Bélgica · NGI",
+  "en": "Belgium · NGI"
+ },
+ "pais": "BE",
+ "servicios": [
+  {
+   "id": "be-ngi",
+   "tipo": "XYZ",
+   "url": "https://cartoweb.wmts.ngi.be/",
+   "categoria": "topografico",
+   "atribucion": "© NGI-IGN Belgique",
+   "extension": [
+    2.5,
+    49.4,
+    6.45,
+    51.55
+   ],
+   "capas": [
+    {
+     "id": "topo",
+     "titulo": {
+      "es": "Bélgica: mapa topográfico (CartoWeb)",
+      "en": "Belgium: topographic map (CartoWeb)"
+     },
+     "url": "https://cartoweb.wmts.ngi.be/1.0.0/topo/default/3857/{z}/{y}/{x}.png",
+     "maxZoom": 18
+    }
+   ]
+  }
+ ]
+}

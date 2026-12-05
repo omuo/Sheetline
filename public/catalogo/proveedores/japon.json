@@ -1,0 +1,78 @@
+{
+ "id": "japon",
+ "nombre": {
+  "es": "Japón · GSI",
+  "en": "Japan · GSI"
+ },
+ "pais": "JP",
+ "servicios": [
+  {
+   "id": "jp-gsi",
+   "tipo": "XYZ",
+   "url": "https://cyberjapandata.gsi.go.jp/xyz/",
+   "categoria": "topografico",
+   "atribucion": "© Geospatial Information Authority of Japan (国土地理院)",
+   "extension": [
+    122.9,
+    24,
+    146,
+    45.6
+   ],
+   "capas": [
+    {
+     "id": "std",
+     "titulo": {
+      "es": "Japón: mapa estándar",
+      "en": "Japan: standard map"
+     },
+     "url": "https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png",
+     "maxZoom": 18,
+     "categoria": "mapa-base"
+    },
+    {
+     "id": "seamlessphoto",
+     "titulo": {
+      "es": "Japón: ortofoto actual",
+      "en": "Japan: current orthophoto"
+     },
+     "url": "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg",
+     "maxZoom": 18,
+     "categoria": "ortofoto"
+    },
+    {
+     "id": "ort_USA10",
+     "titulo": {
+      "es": "Japón: fotos aéreas 1945-1950",
+      "en": "Japan: aerial photos 1945-1950"
+     },
+     "url": "https://cyberjapandata.gsi.go.jp/xyz/ort_USA10/{z}/{x}/{y}.png",
+     "minZoom": 10,
+     "maxZoom": 17,
+     "categoria": "historico"
+    },
+    {
+     "id": "ort_old10",
+     "titulo": {
+      "es": "Japón: fotos aéreas 1961-1969",
+      "en": "Japan: aerial photos 1961-1969"
+     },
+     "url": "https://cyberjapandata.gsi.go.jp/xyz/ort_old10/{z}/{x}/{y}.png",
+     "minZoom": 10,
+     "maxZoom": 17,
+     "categoria": "historico"
+    },
+    {
+     "id": "gazo1",
+     "titulo": {
+      "es": "Japón: fotos aéreas 1974-1978",
+      "en": "Japan: aerial photos 1974-1978"
+     },
+     "url": "https://cyberjapandata.gsi.go.jp/xyz/gazo1/{z}/{x}/{y}.jpg",
+     "minZoom": 10,
+     "maxZoom": 17,
+     "categoria": "historico"
+    }
+   ]
+  }
+ ]
+}

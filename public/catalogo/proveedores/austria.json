@@ -1,0 +1,44 @@
+{
+ "id": "austria",
+ "nombre": {
+  "es": "Austria · basemap.at",
+  "en": "Austria · basemap.at"
+ },
+ "pais": "AT",
+ "servicios": [
+  {
+   "id": "at-basemap",
+   "tipo": "XYZ",
+   "url": "https://mapsneu.wien.gv.at/basemap/",
+   "categoria": "mapa-base",
+   "atribucion": "© basemap.at · CC BY 4.0",
+   "extension": [
+    9.5,
+    46.3,
+    17.2,
+    49.1
+   ],
+   "capas": [
+    {
+     "id": "geolandbasemap",
+     "titulo": {
+      "es": "Austria: mapa base",
+      "en": "Austria: base map"
+     },
+     "url": "https://mapsneu.wien.gv.at/basemap/geolandbasemap/normal/google3857/{z}/{y}/{x}.png",
+     "maxZoom": 19
+    },
+    {
+     "id": "bmaporthofoto30cm",
+     "titulo": {
+      "es": "Austria: ortofoto",
+      "en": "Austria: orthophoto"
+     },
+     "url": "https://mapsneu.wien.gv.at/basemap/bmaporthofoto30cm/normal/google3857/{z}/{y}/{x}.jpeg",
+     "maxZoom": 19,
+     "categoria": "ortofoto"
+    }
+   ]
+  }
+ ]
+}
